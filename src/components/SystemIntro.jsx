@@ -1,6 +1,52 @@
+import { useEffect, useState } from 'react'
 import './SystemIntro.css'
 
+// The message, split into parts so "Player" stays bold while it types out
+const MESSAGE = [
+  { text: 'You have met the requirements to become a ' },
+  { br: true },
+  { text: 'Software Developer', strong: true },
+  { text: '.' },
+  { br: true },
+  { br: true },
+  { text: 'Will you accept?' },
+]
+const FULL_TEXT = MESSAGE.map((part) => (part.br ? ' ' : part.text)).join('')
+const TOTAL_LETTERS = MESSAGE.reduce((sum, part) => sum + (part.text?.length ?? 0), 0)
+
+const TYPE_START_MS = 1900 // wait for the panel to open before typing
+const TYPE_SPEED_MS = 15 // time between letters
+
+// Shows the first `count` letters; the rest stay in place but invisible
+function TypedMessage({ count }) {
+  let start = 0
+  return MESSAGE.map((part, i) => {
+    if (part.br) return <br key={i} />
+    const shown = part.text.slice(0, Math.max(0, count - start))
+    const rest = part.text.slice(shown.length)
+    start += part.text.length
+    const Tag = part.strong ? 'strong' : 'span'
+    return (
+      <Tag key={i}>
+        {shown}
+        <span className="system-untyped">{rest}</span>
+      </Tag>
+    )
+  })
+}
+
 export default function SystemIntro() {
+  const [count, setCount] = useState(0)
+  const typingDone = count >= TOTAL_LETTERS
+
+  // Every time `count` changes, schedule the next letter. Stop when all are shown.
+  useEffect(() => {
+    if (typingDone) return
+    const delay = count === 0 ? TYPE_START_MS : TYPE_SPEED_MS
+    const timer = setTimeout(() => setCount(count + 1), delay)
+    return () => clearTimeout(timer)
+  }, [count, typingDone])
+
   return (
     <div className="system-intro">
       <div className="system-frame">
@@ -25,12 +71,17 @@ export default function SystemIntro() {
           </header>
 
           <p id="system-message" className="system-message">
-            You have met the requirements to become a <strong>Player</strong>.
-            <br />
-            Will you accept?
+            <span className="sr-only">{FULL_TEXT}</span>
+            <span aria-hidden="true">
+              <TypedMessage count={count} />
+            </span>
           </p>
 
-          <button type="button" className="system-button">
+          <button
+            type="button"
+            className={`system-button${typingDone ? ' is-ready' : ''}`}
+            disabled={!typingDone}
+          >
             Accept
           </button>
         </section>

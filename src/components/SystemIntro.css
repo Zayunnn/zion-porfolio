@@ -13,15 +13,25 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: radial-gradient(ellipse at center, #0a1a33 0%, #02050c 70%);
+  background: #000;
   color: #d8f3ff;
   font-family: 'Segoe UI', system-ui, sans-serif;
   text-align: center;
 }
 
+/* The blue background glow, fading in */
+.system-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #0a1a33 0%, #02050c 70%);
+  animation: sys-fade-in 1.2s ease-out 1.4s backwards;
+}
+
 /* Outer frame: glowing bars top and bottom, thin lines down the sides */
 .system-frame {
   position: relative;
+  box-sizing: border-box;
   width: min(720px, 100%);
   padding: 44px clamp(16px, 5vw, 56px);
 }
@@ -35,6 +45,7 @@
   width: 2px;
   background: linear-gradient(var(--sys-blue), transparent 30%, transparent 70%, var(--sys-blue));
   opacity: 0.6;
+  animation: sys-unroll-y 0.55s ease-in-out 0.85s backwards;
 }
 
 .system-frame::before {
@@ -61,10 +72,12 @@
 
 .system-bar--top {
   top: 0;
+  animation: sys-bar-top 1s ease-in-out 0.4s backwards;
 }
 
 .system-bar--bottom {
   bottom: 0;
+  animation: sys-bar-bottom 1s ease-in-out 0.4s backwards;
 }
 
 /* The glass window */
@@ -79,6 +92,9 @@
     0 0 24px rgba(76, 201, 255, 0.25),
     inset 0 0 40px rgba(76, 201, 255, 0.08);
   backdrop-filter: blur(4px);
+  animation:
+    sys-unroll 0.55s ease-in-out 0.85s backwards,
+    sys-flicker 0.5s linear 1.4s backwards;
 }
 
 .system-header {
@@ -87,6 +103,7 @@
   justify-content: center;
   gap: 14px;
   margin-bottom: 28px;
+  animation: sys-light-up 0.4s ease-out 1.7s backwards;
 }
 
 .system-icon {
@@ -126,6 +143,21 @@
   text-shadow: 0 0 10px var(--sys-glow);
 }
 
+/* Letters not typed yet: invisible but still taking up space */
+.system-untyped {
+  visibility: hidden;
+}
+
+/* Visible to screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .system-button {
   min-width: 160px;
   min-height: 48px;
@@ -138,7 +170,15 @@
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: 0 0 12px var(--sys-glow);
-  transition: background-color 0.2s, box-shadow 0.2s;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s, transform 0.4s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.system-button.is-ready {
+  opacity: 1;
+  transform: none;
+  animation: sys-pulse 2.4s ease-in-out 0.4s infinite;
 }
 
 .system-button:hover {
@@ -149,4 +189,58 @@
 .system-button:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 4px;
+}
+
+/* ---------- Opening animation ----------
+   0.4s   a point of light stretches into the bars
+   0.85s  bars slide apart, window unrolls
+   1.4s   glass flickers on, background glow fades in
+   1.7s   header lights up
+   1.9s   message types out (SystemIntro.jsx)
+   then   ACCEPT fades in and pulses
+*/
+
+@keyframes sys-bar-top {
+  0% { top: calc(50% - 5px); transform: scaleX(0); opacity: 0; }
+  10% { opacity: 1; }
+  45% { top: calc(50% - 5px); transform: scaleX(1); }
+  100% { top: 0; transform: scaleX(1); }
+}
+
+@keyframes sys-bar-bottom {
+  0% { bottom: calc(50% - 5px); transform: scaleX(0); opacity: 0; }
+  10% { opacity: 1; }
+  45% { bottom: calc(50% - 5px); transform: scaleX(1); }
+  100% { bottom: 0; transform: scaleX(1); }
+}
+
+@keyframes sys-unroll {
+  from { clip-path: inset(50% 0 50% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes sys-unroll-y {
+  from { transform: scaleY(0); }
+}
+
+@keyframes sys-flicker {
+  0% { opacity: 0.35; }
+  15% { opacity: 0.9; }
+  25% { opacity: 0.2; }
+  40% { opacity: 1; }
+  55% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+@keyframes sys-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes sys-light-up {
+  from { opacity: 0; filter: brightness(2.5) blur(3px); }
+  to { opacity: 1; filter: none; }
+}
+
+@keyframes sys-pulse {
+  50% { box-shadow: 0 0 22px var(--sys-glow), 0 0 48px var(--sys-glow); }
 }
