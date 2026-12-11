@@ -2,12 +2,11 @@
 
 /* ---------- Page layout: sidebar + main ---------- */
 
-/* The site fades in after the System intro closes */
+/* Sidebar on the left, content on the right */
 .site {
   display: grid;
   grid-template-columns: 260px 1fr;
   min-height: 100vh;
-  animation: site-fade-in 0.8s ease-out both;
 }
 
 .site-main {
@@ -21,9 +20,80 @@
   }
 }
 
-@keyframes site-fade-in {
-  from {
-    opacity: 0;
+/* ---------- Site opening: the page opens like a System window ----------
+   0s     a point of light in the center stretches into a glowing bar
+   0.4s   the bar splits; black top and bottom halves slide away
+   0.95s  fully open (Hero.css starts its own entrance at 0.8s)
+*/
+.site-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none; /* never blocks clicks */
+}
+
+.site-opening-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #000; /* the same black the intro ends on */
+}
+
+.site-opening-half--top {
+  top: 0;
+  animation: site-open-top 0.55s ease-in-out 0.4s forwards;
+}
+
+.site-opening-half--bottom {
+  bottom: 0;
+  animation: site-open-bottom 0.55s ease-in-out 0.4s forwards;
+}
+
+/* The glowing bar on each half's inner edge (same look as the intro bars) */
+.site-opening-half::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  height: 10px;
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+  background: rgba(76, 201, 255, 0.15);
+  box-shadow:
+    0 0 12px var(--accent-glow),
+    0 0 32px var(--accent-glow),
+    inset 0 0 8px var(--accent-glow);
+  animation: site-bar-grow 0.4s ease-out backwards;
+}
+
+/* Both bars start on the center line, overlapping into one */
+.site-opening-half--top::after {
+  bottom: -5px;
+}
+
+.site-opening-half--bottom::after {
+  top: -5px;
+}
+
+@keyframes site-bar-grow {
+  0% { transform: scaleX(0); opacity: 0; }
+  25% { opacity: 1; }
+}
+
+@keyframes site-open-top {
+  to { transform: translateY(calc(-100% - 60px)); }
+}
+
+@keyframes site-open-bottom {
+  to { transform: translateY(calc(100% + 60px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-opening {
+    display: none;
   }
 }
 

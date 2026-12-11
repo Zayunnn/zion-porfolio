@@ -87,27 +87,65 @@
   font-size: 14px;
 }
 
-/* ---------- Entrance: each line rises in, one after another ---------- */
+/* ---------- Entrance ----------
+   Waits for the site opening (App.css) to be almost done.
+   --enter is the start time; every delay below is "--enter + a bit".
+     +0s    notification box opens
+     +0.3s  name, role, tagline, buttons, chips rise in, one after another
+     +0.4s  notification icon and text appear
+     +0.7s  notification starts its gentle glow
+*/
+.hero {
+  --enter: 0.8s;
+}
+
 .hero-text > * {
   animation: hero-rise 0.6s ease-out backwards;
 }
-.hero-text > :nth-child(2) { animation-delay: 0.1s; }
-.hero-text > :nth-child(3) { animation-delay: 0.2s; }
-.hero-text > :nth-child(4) { animation-delay: 0.3s; }
-.hero-text > :nth-child(5) { animation-delay: 0.4s; }
-.hero-text > :nth-child(6) { animation-delay: 0.5s; }
+.hero-text > :nth-child(2) { animation-delay: calc(var(--enter) + 0.3s); }
+.hero-text > :nth-child(3) { animation-delay: calc(var(--enter) + 0.4s); }
+.hero-text > :nth-child(4) { animation-delay: calc(var(--enter) + 0.5s); }
+.hero-text > :nth-child(5) { animation-delay: calc(var(--enter) + 0.6s); }
+.hero-text > :nth-child(6) { animation-delay: calc(var(--enter) + 0.7s); }
 
-/* The notification rises in, then glows gently forever */
+/* The notification opens like a System window: a dot, then a bright line,
+   then it unrolls into the box. After that it glows gently forever. */
 .hero-notice {
   animation:
-    hero-rise 0.6s ease-out backwards,
-    hero-pulse 2.4s ease-in-out 0.6s infinite;
+    hero-notice-open 0.5s ease-in-out var(--enter) backwards,
+    hero-pulse 2.4s ease-in-out calc(var(--enter) + 0.7s) infinite;
+}
+
+/* Its icon and text appear once the box is open */
+.hero-notice > * {
+  animation: hero-fade-in 0.3s ease-out calc(var(--enter) + 0.4s) backwards;
+}
+
+@keyframes hero-notice-open {
+  0% {
+    clip-path: inset(calc(50% - 1px) 50% calc(50% - 1px) 50%);
+    background-color: var(--accent-bright);
+  }
+  45% {
+    clip-path: inset(calc(50% - 1px) -4px calc(50% - 1px) -4px);
+    background-color: var(--accent-bright);
+  }
+  100% {
+    clip-path: inset(-4px);
+    background-color: var(--panel);
+  }
 }
 
 @keyframes hero-rise {
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
   }
 }
 
@@ -119,7 +157,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-text > *,
-  .hero-notice {
+  .hero-notice,
+  .hero-notice > * {
     animation: none;
   }
 }
