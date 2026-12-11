@@ -1,0 +1,152 @@
+/* Left sidebar: logo, status panel, navigation, Hire me */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px 16px;
+  background: var(--bg-soft);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-logo {
+  padding: 0 12px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-h);
+  text-decoration: none;
+}
+
+.sidebar-logo:hover {
+  color: var(--text-h);
+}
+
+.sidebar-logo span {
+  color: var(--accent);
+}
+
+/* Status panel */
+.status-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.status-label {
+  color: var(--accent);
+}
+
+.status-role {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.status-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--panel-raised);
+  overflow: hidden;
+}
+
+.status-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.status-caption {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Navigation links */
+.sidebar-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.sidebar-links a:hover {
+  background: var(--panel-raised);
+  color: var(--text-h);
+}
+
+.sidebar-links svg {
+  flex: none;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+/* Hire me button, pushed to the bottom */
+.sidebar-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: auto;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.sidebar-cta:hover {
+  background: var(--accent-bright);
+  color: var(--accent-ink);
+}
+
+/* Phones and small tablets: sidebar sits on top, links wrap into rows */
+@media (max-width: 860px) {
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-cta {
+    margin-top: 0;
+  }
+}

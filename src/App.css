@@ -1,13 +1,80 @@
 /* Site layout styles. Sections get added here as we build them. */
 
+/* ---------- Page layout: sidebar + main ---------- */
+
 /* The site fades in after the System intro closes */
 .site {
+  display: grid;
+  grid-template-columns: 260px 1fr;
   min-height: 100vh;
   animation: site-fade-in 0.8s ease-out both;
+}
+
+.site-main {
+  min-width: 0; /* lets wide content shrink instead of pushing the page sideways */
+}
+
+/* Phones and small tablets: one column, sidebar on top */
+@media (max-width: 860px) {
+  .site {
+    grid-template-columns: 1fr;
+  }
 }
 
 @keyframes site-fade-in {
   from {
     opacity: 0;
   }
+}
+
+/* ---------- Shared pieces used by many sections ---------- */
+
+.section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 72px max(4vw, 16px);
+}
+
+/* A "System window" card with glowing corner brackets */
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 0 24px rgba(76, 201, 255, 0.08);
+}
+
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--accent);
+}
+
+.panel::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* ---------- Temporary placeholders (removed as real sections arrive) ---------- */
+
+.placeholder {
+  min-height: 70vh;
+  border-bottom: 1px dashed var(--border);
+}
+
+.placeholder p {
+  margin-top: 8px;
+  color: var(--text-muted);
 }

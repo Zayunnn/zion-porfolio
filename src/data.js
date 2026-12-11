@@ -18,13 +18,13 @@ export const status = {
 
 export const navLinks = [
   { label: 'Home', href: '#top', icon: 'home' },
-  { label: 'About', href: '#about', icon: 'user' },
   { label: 'Projects', href: '#projects', icon: 'list' },
   { label: 'Experience', href: '#experience', icon: 'briefcase' },
   { label: 'Skills', href: '#skills', icon: 'bolt' },
   { label: 'How I help', href: '#help', icon: 'heart' },
   { label: 'Education', href: '#education', icon: 'cap' },
   { label: 'Certificates', href: '#certificates', icon: 'medal' },
+  { label: 'About', href: '#about', icon: 'user' },
   { label: 'Contact', href: '#contact', icon: 'mail' },
 ]
 
