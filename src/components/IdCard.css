@@ -9,7 +9,6 @@
   max-width: 480px;
   min-height: 660px;
   margin-inline: auto;
-  animation: lanyard-drop 0.8s ease-out calc(var(--enter, 0s) + 0.3s) backwards;
 }
 
 /* Puts the SVG's (0, 0) point at the top center of the box, where the hook is */
@@ -51,15 +50,21 @@
 }
 
 /* The card hangs from the end of the strap.
-   transform-origin is its top center, so in Part 2 it swings around the clip. */
+   transform-origin is where the strap holds it, so it swings around that spot. */
 .id-card {
   position: absolute;
   top: 0;
   left: 50%;
   width: 230px;
-  transform-origin: 115px 0;
-  transform: translate(-115px, 194px); /* Part 2 sets this from the physics */
+  transform-origin: 115px 6px;
+  transform: translate(-115px, 194px); /* starting spot; IdCard.jsx moves it from here */
   user-select: none;
+  touch-action: none; /* on phones, dragging the card won't scroll the page */
+  cursor: grab;
+}
+
+.id-card.is-dragging {
+  cursor: grabbing;
 }
 
 /* The gold clip the strap goes through */
@@ -144,18 +149,4 @@
     transparent 6px 9px
   );
   opacity: 0.8;
-}
-
-/* Entrance for Part 1: the lanyard drops in. Part 2 replaces this with a real swing. */
-@keyframes lanyard-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-60px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lanyard {
-    animation: none;
-  }
 }
