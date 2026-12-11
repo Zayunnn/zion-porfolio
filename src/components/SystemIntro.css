@@ -15,7 +15,7 @@
   padding: 24px;
   background: #000;
   color: #d8f3ff;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-body);
   text-align: center;
 }
 
@@ -58,6 +58,7 @@
 
 .system-bar {
   position: absolute;
+  z-index: 1;
   left: 0;
   right: 0;
   height: 10px;
@@ -250,6 +251,34 @@
   outline-offset: 4px;
 }
 
+/* Small "Skip intro" button, bottom-right corner */
+.system-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(184, 236, 255, 0.35);
+  background: transparent;
+  color: rgba(216, 243, 255, 0.75);
+  font: 500 13px/1 'Chakra Petch', 'Segoe UI', sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: sys-fade-in 0.6s ease-out 1s backwards;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.system-skip:hover {
+  color: #e6f8ff;
+  border-color: var(--sys-blue-bright);
+}
+
+.system-skip:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
 /* ---------- Opening animation ----------
    0.4s   a point of light stretches into the bars
    0.85s  bars slide apart, window unrolls
@@ -347,4 +376,23 @@
 
 @keyframes sys-fade-out {
   to { opacity: 0; }
+}
+
+/* ---------- Reduced motion ----------
+   For visitors whose device asks for less motion: no opening animation,
+   no pulse, and the closing becomes a quick fade (CLOSE_MS = 300 in the .jsx).
+*/
+@media (prefers-reduced-motion: reduce) {
+  .system-intro,
+  .system-intro::before,
+  .system-intro *,
+  .system-intro *::before,
+  .system-intro *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .system-intro.is-closing {
+    animation: sys-fade-out 0.3s ease-out forwards !important;
+  }
 }

@@ -10,7 +10,7 @@ function App() {
   }
 
   return (
-    <main>
+    <main className="site">
       <h1>Access granted</h1>
       <p>The main website will be built here.</p>
     </main>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './SystemIntro.css'
 
 const ROLE = 'Software Developer'
@@ -16,11 +16,14 @@ const MESSAGE = [
 const FULL_TEXT = MESSAGE.map((part) => (part.br ? ' ' : part.text)).join('')
 const TOTAL_LETTERS = MESSAGE.reduce((sum, part) => sum + (part.text?.length ?? 0), 0)
 
+// true when the visitor's device is set to "reduce motion" (an accessibility setting)
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 const TYPE_START_MS = 1900 // wait for the panel to open before typing
 const TYPE_SPEED_MS = 15 // time between letters
 const PROGRESS_STEP_MS = 25 // +2% per tick, so 0 → 100% takes about 1.2s
 const PAUSE_AT_100_MS = 400 // hold at 100% for a moment before closing
-const CLOSE_MS = 1000 // must match the closing animation in SystemIntro.css
+const CLOSE_MS = REDUCED_MOTION ? 300 : 1000 // must match the closing animations in SystemIntro.css
 
 // Shows the first `count` letters; the rest stay in place but invisible
 function TypedMessage({ count }) {
@@ -41,11 +44,12 @@ function TypedMessage({ count }) {
 }
 
 export default function SystemIntro({ onAccept }) {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(REDUCED_MOTION ? TOTAL_LETTERS : 0)
   const [phase, setPhase] = useState('intro') // 'intro' → 'registering' → 'closing'
   const [progress, setProgress] = useState(0)
   const typingDone = count >= TOTAL_LETTERS
   const accepted = phase !== 'intro'
+  const buttonRef = useRef(null)
 
   // Typing: every time `count` changes, schedule the next letter
   useEffect(() => {
@@ -54,6 +58,11 @@ export default function SystemIntro({ onAccept }) {
     const timer = setTimeout(() => setCount(count + 1), delay)
     return () => clearTimeout(timer)
   }, [count, typingDone])
+
+  // When ACCEPT becomes clickable, move keyboard focus to it
+  useEffect(() => {
+    if (typingDone) buttonRef.current?.focus()
+  }, [typingDone])
 
   // Registering: fill the bar, pause at 100%, then start closing
   useEffect(() => {
@@ -124,6 +133,7 @@ export default function SystemIntro({ onAccept }) {
           </div>
 
           <button
+            ref={buttonRef}
             type="button"
             className={`system-button${typingDone ? ' is-ready' : ''}${accepted ? ' is-accepted' : ''}`}
             disabled={!typingDone || accepted}
@@ -135,6 +145,12 @@ export default function SystemIntro({ onAccept }) {
 
         <div className="system-bar system-bar--bottom" aria-hidden="true" />
       </div>
+
+      {!accepted && (
+        <button type="button" className="system-skip" onClick={onAccept}>
+          Skip intro
+        </button>
+      )}
     </div>
   )
 }
