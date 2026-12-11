@@ -131,16 +131,68 @@
 }
 
 .system-message {
-  margin: 0 0 32px;
+  margin: 0;
   font-size: clamp(16px, 2.6vw, 19px);
   line-height: 2;
   letter-spacing: 0.03em;
+  transition: opacity 0.3s;
 }
 
 .system-message strong {
   font-style: italic;
   color: #ffffff;
   text-shadow: 0 0 10px var(--sys-glow);
+}
+
+.system-message.is-hidden {
+  opacity: 0;
+}
+
+/* Message and progress share one spot: both sit in the same grid cell */
+.system-body {
+  display: grid;
+  margin-bottom: 32px;
+}
+
+.system-body > * {
+  grid-area: 1 / 1;
+}
+
+.system-progress {
+  align-self: center;
+  opacity: 0;
+  text-align: left;
+  transition: opacity 0.3s ease 0.15s;
+}
+
+.system-progress.is-visible {
+  opacity: 1;
+}
+
+.system-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 10px;
+  font-family: 'Chakra Petch', 'Segoe UI', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e6f8ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.system-progress-track {
+  height: 10px;
+  border: 1px solid var(--sys-blue-bright);
+  background: rgba(76, 201, 255, 0.08);
+  box-shadow: 0 0 10px var(--sys-glow);
+}
+
+.system-progress-fill {
+  height: 100%;
+  background: var(--sys-blue-bright);
+  box-shadow: 0 0 12px var(--sys-glow);
 }
 
 /* Letters not typed yet: invisible but still taking up space */
@@ -179,6 +231,13 @@
   opacity: 1;
   transform: none;
   animation: sys-pulse 2.4s ease-in-out 0.4s infinite;
+}
+
+.system-button.is-accepted {
+  background: var(--sys-blue-bright);
+  color: #02101f;
+  cursor: default;
+  animation: none;
 }
 
 .system-button:hover {
@@ -243,4 +302,49 @@
 
 @keyframes sys-pulse {
   50% { box-shadow: 0 0 22px var(--sys-glow), 0 0 48px var(--sys-glow); }
+}
+
+/* ---------- Closing (after Accept) ----------
+   0s     window and side lines collapse into a line; bars slide together
+   0.45s  the joined bars shrink to a point and fade
+   0.4s   background glow fades to black
+   1.0s   App shows the website (CLOSE_MS in SystemIntro.jsx)
+*/
+
+.system-intro.is-closing .system-window,
+.system-intro.is-closing .system-frame::before,
+.system-intro.is-closing .system-frame::after {
+  animation: sys-collapse 0.45s ease-in forwards;
+}
+
+.system-intro.is-closing .system-bar--top {
+  animation: sys-bar-top-close 0.85s ease-in-out forwards;
+}
+
+.system-intro.is-closing .system-bar--bottom {
+  animation: sys-bar-bottom-close 0.85s ease-in-out forwards;
+}
+
+.system-intro.is-closing::before {
+  animation: sys-fade-out 0.6s ease-in 0.4s forwards;
+}
+
+@keyframes sys-collapse {
+  to { transform: scaleY(0); filter: brightness(2); }
+}
+
+@keyframes sys-bar-top-close {
+  0% { top: 0; transform: scaleX(1); opacity: 1; }
+  50% { top: calc(50% - 5px); transform: scaleX(1); opacity: 1; }
+  100% { top: calc(50% - 5px); transform: scaleX(0); opacity: 0; }
+}
+
+@keyframes sys-bar-bottom-close {
+  0% { bottom: 0; transform: scaleX(1); opacity: 1; }
+  50% { bottom: calc(50% - 5px); transform: scaleX(1); opacity: 1; }
+  100% { bottom: calc(50% - 5px); transform: scaleX(0); opacity: 0; }
+}
+
+@keyframes sys-fade-out {
+  to { opacity: 0; }
 }
