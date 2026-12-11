@@ -1,0 +1,152 @@
+/* System intro: the "Player" notification shown before the site */
+
+.system-intro {
+  /* Colors live only inside the intro, so they won't clash with the purple site */
+  --sys-blue: #4cc9ff;
+  --sys-blue-bright: #b8ecff;
+  --sys-glow: rgba(76, 201, 255, 0.55);
+  --sys-glass: rgba(6, 18, 38, 0.82);
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at center, #0a1a33 0%, #02050c 70%);
+  color: #d8f3ff;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  text-align: center;
+}
+
+/* Outer frame: glowing bars top and bottom, thin lines down the sides */
+.system-frame {
+  position: relative;
+  width: min(720px, 100%);
+  padding: 44px clamp(16px, 5vw, 56px);
+}
+
+.system-frame::before,
+.system-frame::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(var(--sys-blue), transparent 30%, transparent 70%, var(--sys-blue));
+  opacity: 0.6;
+}
+
+.system-frame::before {
+  left: 12px;
+}
+
+.system-frame::after {
+  right: 12px;
+}
+
+.system-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  border: 2px solid var(--sys-blue);
+  border-radius: 2px;
+  background: rgba(76, 201, 255, 0.15);
+  box-shadow:
+    0 0 12px var(--sys-glow),
+    0 0 32px var(--sys-glow),
+    inset 0 0 8px var(--sys-glow);
+}
+
+.system-bar--top {
+  top: 0;
+}
+
+.system-bar--bottom {
+  bottom: 0;
+}
+
+/* The glass window */
+.system-window {
+  position: relative;
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid rgba(184, 236, 255, 0.6);
+  background:
+    repeating-linear-gradient(135deg, rgba(76, 201, 255, 0.05) 0 1px, transparent 1px 14px),
+    var(--sys-glass);
+  box-shadow:
+    0 0 24px rgba(76, 201, 255, 0.25),
+    inset 0 0 40px rgba(76, 201, 255, 0.08);
+  backdrop-filter: blur(4px);
+}
+
+.system-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.system-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--sys-blue-bright);
+  color: var(--sys-blue-bright);
+  box-shadow: 0 0 10px var(--sys-glow);
+}
+
+.system-title {
+  margin: 0;
+  padding: 6px 28px;
+  border: 2px solid var(--sys-blue-bright);
+  font-family: 'Chakra Petch', 'Segoe UI', sans-serif;
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e6f8ff;
+  text-shadow: 0 0 8px var(--sys-glow), 0 0 18px var(--sys-glow);
+  box-shadow: 0 0 10px var(--sys-glow);
+}
+
+.system-message {
+  margin: 0 0 32px;
+  font-size: clamp(16px, 2.6vw, 19px);
+  line-height: 2;
+  letter-spacing: 0.03em;
+}
+
+.system-message strong {
+  font-style: italic;
+  color: #ffffff;
+  text-shadow: 0 0 10px var(--sys-glow);
+}
+
+.system-button {
+  min-width: 160px;
+  min-height: 48px;
+  padding: 0 32px;
+  border: 2px solid var(--sys-blue-bright);
+  background: rgba(76, 201, 255, 0.12);
+  color: #e6f8ff;
+  font: 600 16px/1 'Chakra Petch', 'Segoe UI', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--sys-glow);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.system-button:hover {
+  background: rgba(76, 201, 255, 0.28);
+  box-shadow: 0 0 20px var(--sys-glow), 0 0 40px var(--sys-glow);
+}
+
+.system-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
