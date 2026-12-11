@@ -1,0 +1,41 @@
+import { hero, profile } from '../data.js'
+import Icon from './Icons.jsx'
+import './Hero.css'
+
+export default function Hero() {
+  return (
+    <section id="top" className="hero">
+      <div className="hero-inner">
+        <div className="hero-text">
+          {/* "panel" reuses the glowing corner brackets from App.css */}
+          <div className="panel hero-notice">
+            <Icon name="alert" />
+            <span>{hero.notification}</span>
+          </div>
+
+          <h1 className="hero-name">
+            {profile.firstName} {profile.lastName}
+          </h1>
+          <p className="hero-role">{profile.role}</p>
+          <p className="hero-tagline">{hero.tagline}</p>
+
+          <div className="hero-actions">
+            <a href="#projects" className="btn btn-primary">View projects</a>
+            <a href="#contact" className="btn btn-ghost">Contact me</a>
+          </div>
+
+          <ul className="hero-chips" aria-label="Highlights">
+            {hero.chips.map((chip) => (
+              <li key={chip} className="chip">{chip}</li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Space for the draggable ID card (next step) */}
+        <div className="hero-card-slot" aria-hidden="true">
+          ID card arrives in the next step
+        </div>
+      </div>
+    </section>
+  )
+}

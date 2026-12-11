@@ -67,6 +67,61 @@
   border-right-width: 2px;
 }
 
+/* Buttons: use as className="btn btn-primary" or "btn btn-ghost" */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 18px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  background: var(--accent-bright);
+  color: var(--accent-ink);
+}
+
+.btn-ghost {
+  border-color: var(--border-glow);
+  color: var(--text-h);
+}
+
+.btn-ghost:hover {
+  background: var(--accent-soft);
+  color: var(--text-h);
+  box-shadow: 0 0 18px var(--accent-soft);
+}
+
+/* Small tag / badge */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel-raised);
+  color: var(--text-h);
+  font-size: 14px;
+}
+
 /* ---------- Temporary placeholders (removed as real sections arrive) ---------- */
 
 .placeholder {

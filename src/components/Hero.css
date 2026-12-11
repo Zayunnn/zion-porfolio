@@ -1,0 +1,125 @@
+/* Hero: the first thing visitors see after the intro */
+.hero {
+  background: radial-gradient(ellipse 70% 60% at 70% 30%, var(--panel-raised) 0%, var(--bg) 70%);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 72px max(4vw, 16px) 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 48px;
+}
+
+/* Left side: the text column */
+.hero-text {
+  flex: 1 1 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* The "Notification" pill */
+.hero-notice {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.hero-notice svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.hero-name {
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 32px rgba(76, 201, 255, 0.35);
+}
+
+.hero-role {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hero-tagline {
+  max-width: 34em;
+  font-size: 17px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Right side: placeholder box until the ID card step */
+.hero-card-slot {
+  flex: 1 1 340px;
+  max-width: 480px;
+  min-height: 420px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ---------- Entrance: each line rises in, one after another ---------- */
+.hero-text > * {
+  animation: hero-rise 0.6s ease-out backwards;
+}
+.hero-text > :nth-child(2) { animation-delay: 0.1s; }
+.hero-text > :nth-child(3) { animation-delay: 0.2s; }
+.hero-text > :nth-child(4) { animation-delay: 0.3s; }
+.hero-text > :nth-child(5) { animation-delay: 0.4s; }
+.hero-text > :nth-child(6) { animation-delay: 0.5s; }
+
+/* The notification rises in, then glows gently forever */
+.hero-notice {
+  animation:
+    hero-rise 0.6s ease-out backwards,
+    hero-pulse 2.4s ease-in-out 0.6s infinite;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes hero-pulse {
+  50% {
+    box-shadow: 0 0 24px var(--accent-glow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text > *,
+  .hero-notice {
+    animation: none;
+  }
+}

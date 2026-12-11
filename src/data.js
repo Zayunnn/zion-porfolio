@@ -31,8 +31,8 @@ export const navLinks = [
 export const hero = {
   notification: 'Notification: a new developer has joined the party.',
   tagline:
-    'Building software is my passion. I understand problems and make solutions, and I keep levelling up my skills to build practical things that matter.',
-  chips: ['BSIT, 3rd year', "Consistent Dean's Lister", 'National University'],
+    'Building software is my passion. I understand problems and make solutions. I wanna continue levelling up my skills to build practical things that matter.',
+  chips: ['National University', 'BSIT, 3rd year', "Consistent 1st Honor Dean's Lister"],
 }
 
 // The draggable ID card in the hero

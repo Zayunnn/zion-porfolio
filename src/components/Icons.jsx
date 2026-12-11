@@ -35,6 +35,12 @@ const PATHS = {
       <path d="M3 7l9 6 9-6" />
     </>
   ),
+  alert: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v5M12 16v.5" />
+    </>
+  ),
 }
 
 export default function Icon({ name, size = 18 }) {
