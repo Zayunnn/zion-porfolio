@@ -8,7 +8,7 @@
 .hero-inner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 72px max(4vw, 16px) 56px;
+  padding: 0 max(4vw, 16px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -21,6 +21,7 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
+  padding: 72px 0 56px;
 }
 
 /* The "Notification" pill */
@@ -71,20 +72,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* Right side: placeholder box until the ID card step */
-.hero-card-slot {
-  flex: 1 1 340px;
-  max-width: 480px;
-  min-height: 420px;
-  margin-inline: auto;
-  display: grid;
-  place-items: center;
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
-  color: var(--text-muted);
-  font-size: 14px;
 }
 
 /* ---------- Entrance ----------

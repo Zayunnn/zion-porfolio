@@ -1,0 +1,161 @@
+/* The ID card hanging on a lanyard (right side of the hero) */
+.lanyard {
+  --strap: #1e2a78;      /* navy strap */
+  --strap-edge: #c9a227; /* gold edges, hook and clip */
+
+  position: relative;
+  flex: 1 1 340px;
+  align-self: stretch; /* as tall as the hero, so the strap hangs from the very top */
+  max-width: 480px;
+  min-height: 660px;
+  margin-inline: auto;
+  animation: lanyard-drop 0.8s ease-out calc(var(--enter, 0s) + 0.3s) backwards;
+}
+
+/* Puts the SVG's (0, 0) point at the top center of the box, where the hook is */
+.lanyard-svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lanyard-edge,
+.lanyard-strap {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lanyard-edge {
+  stroke: var(--strap-edge);
+  stroke-width: 20;
+}
+
+.lanyard-strap {
+  stroke: var(--strap);
+  stroke-width: 16;
+}
+
+.lanyard-text {
+  fill: #ffffff;
+  font: 700 9px var(--font-body);
+  letter-spacing: 1px;
+}
+
+.lanyard-hook {
+  fill: var(--strap-edge);
+}
+
+/* The card hangs from the end of the strap.
+   transform-origin is its top center, so in Part 2 it swings around the clip. */
+.id-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 230px;
+  transform-origin: 115px 0;
+  transform: translate(-115px, 194px); /* Part 2 sets this from the physics */
+  user-select: none;
+}
+
+/* The gold clip the strap goes through */
+.id-card-clip {
+  width: 34px;
+  height: 18px;
+  margin: 0 auto -4px;
+  border: 3px solid var(--strap-edge);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+.id-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: linear-gradient(160deg, var(--panel-raised) 0%, var(--bg-soft) 100%);
+  border-color: rgba(76, 201, 255, 0.4);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(76, 201, 255, 0.12);
+}
+
+/* The punched hole at the top of the card */
+.id-card-slot {
+  width: 44px;
+  height: 8px;
+  margin: 0 auto 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.id-card-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.id-card-rank {
+  color: var(--accent);
+}
+
+.id-card-photo {
+  width: 100%;
+  height: auto; /* without this, the height="600" attribute would win */
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.id-card-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-h);
+}
+
+.id-card-role {
+  margin-top: -6px;
+  font-size: 13px;
+  color: var(--accent-bright);
+}
+
+.id-card-footer {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* A decorative barcode made only with a CSS gradient */
+.id-card-barcode {
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-bright) 0 2px,
+    transparent 2px 5px,
+    var(--accent-bright) 5px 6px,
+    transparent 6px 9px
+  );
+  opacity: 0.8;
+}
+
+/* Entrance for Part 1: the lanyard drops in. Part 2 replaces this with a real swing. */
+@keyframes lanyard-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lanyard {
+    animation: none;
+  }
+}

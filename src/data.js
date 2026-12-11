@@ -39,6 +39,7 @@ export const hero = {
 export const idCard = {
   rank: 'Rank: Year 3',
   footer: 'NU · BSIT',
+  strap: 'NATIONAL UNIVERSITY', // printed along the lanyard
 }
 
 export const projects = [

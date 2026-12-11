@@ -1,5 +1,6 @@
 import { hero, profile } from '../data.js'
 import Icon from './Icons.jsx'
+import IdCard from './IdCard.jsx'
 import './Hero.css'
 
 export default function Hero() {
@@ -31,10 +32,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        {/* Space for the draggable ID card (next step) */}
-        <div className="hero-card-slot" aria-hidden="true">
-          ID card arrives in the next step
-        </div>
+        <IdCard />
       </div>
     </section>
   )
