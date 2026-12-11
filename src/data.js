@@ -1,0 +1,134 @@
+// All the text on the site lives here.
+// Components read from this file, so updating your portfolio means editing this file.
+
+export const profile = {
+  firstName: 'Zion',
+  lastName: 'Siason',
+  role: 'Software Developer',
+  school: 'National University',
+  program: 'BS Information Technology',
+}
+
+// Sidebar "status" panel
+export const status = {
+  label: 'Levelling up',
+  progress: 75, // how much of the bar is filled, in percent (year 3 of 4)
+  caption: 'BSIT progress: year 3 of 4',
+}
+
+export const navLinks = [
+  { label: 'Home', href: '#top', icon: 'home' },
+  { label: 'About', href: '#about', icon: 'user' },
+  { label: 'Projects', href: '#projects', icon: 'list' },
+  { label: 'Experience', href: '#experience', icon: 'briefcase' },
+  { label: 'Skills', href: '#skills', icon: 'bolt' },
+  { label: 'How I help', href: '#help', icon: 'heart' },
+  { label: 'Education', href: '#education', icon: 'cap' },
+  { label: 'Certificates', href: '#certificates', icon: 'medal' },
+  { label: 'Contact', href: '#contact', icon: 'mail' },
+]
+
+export const hero = {
+  notification: 'Notification: a new developer has joined the party.',
+  tagline:
+    'Building software is my passion. I understand problems and make solutions, and I keep levelling up my skills to build practical things that matter.',
+  chips: ['BSIT, 3rd year', "Consistent Dean's Lister", 'National University'],
+}
+
+// The draggable ID card in the hero
+export const idCard = {
+  rank: 'Rank: Year 3',
+  footer: 'NU · BSIT',
+}
+
+export const projects = [
+  {
+    title: 'PawControl',
+    description: 'My thesis project, built around real client problems. Full write-up coming soon.',
+    tags: ['Thesis', 'Client work'],
+    demoUrl: null, // add the link when it's live
+    codeUrl: null, // add the link when the code is public
+  },
+]
+export const lockedProjectSlots = 2 // "Project slot locked" cards shown after the real projects
+
+export const about = {
+  text: "Building software is my passion. I understand problems and make solutions. I'm continuously expanding my skills while striving to build practical solutions, grow careers, and contribute to meaningful projects.",
+  stats: [
+    { value: '3rd', label: 'year BS Information Technology' },
+    { value: "Dean's", label: 'List, every term so far' },
+    { value: '1', label: 'client thesis project: PawControl' },
+  ],
+}
+
+export const experience = [
+  {
+    title: 'Thesis developer, PawControl',
+    place: 'National University',
+    period: 'Ongoing',
+    points: [
+      'Talked directly with clients to understand the problems they face.',
+      'Turned those problems into features and built the solution.',
+    ],
+  },
+]
+export const nextQuest = 'Next quest: internship and work experience coming soon.'
+
+export const skills = [
+  { group: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React'] },
+  { group: 'Backend and data', items: ['PHP', 'Laravel', 'MySQL'] },
+  { group: 'Mobile', items: ['Kotlin'] },
+  { group: 'Tools', items: ['Git'] },
+  { group: 'Soft skills', items: ['Client communication', 'Problem solving'] },
+]
+
+// "How I can help" tabs
+export const helpTabs = [
+  {
+    id: 'tech',
+    label: 'For tech teams',
+    cards: [
+      { title: 'Build features in React', text: 'Pick up a task, build the screen, and keep the code readable for the next person.' },
+      { title: 'Turn client needs into specs', text: "I've worked with clients on my thesis, so I can help translate what users say into what the team builds." },
+      { title: 'Learn fast, ask good questions', text: "I level up quickly and I'm happy to take feedback in code reviews." },
+    ],
+  },
+  {
+    id: 'business',
+    label: 'For business owners',
+    cards: [
+      { title: 'I listen first', text: 'Tell me what slows your business down. I start from your problem, not from the technology.' },
+      { title: 'Websites and simple systems', text: 'A site that shows what you offer, or a small tool that replaces paper and spreadsheets.' },
+      { title: 'Plain-language updates', text: 'No jargon. You always know what is being built and why.' },
+    ],
+  },
+]
+
+export const education = [
+  {
+    school: 'National University',
+    program: 'BS Information Technology, 3rd year',
+    note: "Consistent Dean's Lister",
+  },
+]
+
+export const certificates = [{ title: "Dean's List", detail: 'National University, consistent' }]
+export const lockedCertificateSlots = ['Certificate slot unlocking soon', 'Achievement slot unlocking soon']
+
+export const contact = {
+  heading: "Let's build something",
+  text: 'Have a project, a role, or a problem to solve? Send a message.',
+  links: [
+    { label: 'Email', value: 'zionandrewsiason3@gmail.com', href: 'mailto:zionandrewsiason3@gmail.com', icon: 'mail' },
+    { label: 'GitHub', value: 'Zayunnn', href: 'https://github.com/Zayunnn', icon: 'github' },
+    { label: 'LinkedIn', value: 'Zion Siason', href: 'https://www.linkedin.com/in/zion-siason-07b646391/', icon: 'linkedin' },
+    { label: 'Instagram', value: '@d0kjaa', href: 'https://www.instagram.com/d0kjaa/', icon: 'instagram' },
+    { label: 'Facebook', value: 'Zion Siason', href: 'https://www.facebook.com/yonza.02/', icon: 'facebook' },
+  ],
+  formNote: "This form is a preview and doesn't send messages yet. For now, please reach me by email.",
+  // TODO (learn next): make the contact form really send messages.
+  //  1. Controlled inputs: keep each field's value in useState
+  //  2. Validation: required fields, a valid email format
+  //  3. Sending: use a form service (e.g. Formspree); its ID goes in a .env file, not in code
+  //  4. Feedback: show "sending…", "sent!" and "something went wrong" states
+}
