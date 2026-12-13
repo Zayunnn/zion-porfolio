@@ -3,7 +3,11 @@ import './App.css'
 import SystemIntro from './components/SystemIntro.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import Hero from './components/Hero.jsx'
+import Projects from './components/Projects.jsx'
 import { navLinks } from './data.js'
+
+// Sections that are finished (the rest still show placeholders)
+const builtSections = ['#top', '#projects']
 
 function App() {
   const [accepted, setAccepted] = useState(false)
@@ -18,9 +22,10 @@ function App() {
         <Sidebar />
         <main className="site-main">
           <Hero />
-          {/* Temporary: one empty section per nav link (except Home, which is the hero now) */}
+          <Projects />
+          {/* Temporary: one empty section per nav link we haven't built yet */}
           {navLinks
-            .filter((link) => link.href !== '#top')
+            .filter((link) => !builtSections.includes(link.href))
             .map((link) => (
               <section key={link.href} id={link.href.slice(1)} className="section placeholder">
                 <h2>{link.label}</h2>

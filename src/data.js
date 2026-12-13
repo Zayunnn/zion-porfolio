@@ -1,5 +1,6 @@
 // All the text on the site lives here.
 // Components read from this file, so updating your portfolio means editing this file.
+import pawShot from './assets/BigPawsLandingPage_Screenshot.png'
 
 export const profile = {
   firstName: 'Zion',
@@ -45,10 +46,11 @@ export const idCard = {
 export const projects = [
   {
     title: 'PawControl',
-    description: 'My thesis project, built around real client problems. Full write-up coming soon.',
-    tags: ['Thesis', 'Client work'],
+    description: 'A web-based veterinary clinic management system for Big Paws Clinic.',
+    tags: ['Appointment', 'Digital Pet Medical Record', 'Billing & Flexible Payment', 'Sales Report with Data Analytics & AI suggestion', 'AI chatbots'],
     demoUrl: null, // add the link when it's live
     codeUrl: null, // add the link when the code is public
+    image: pawShot
   },
 ]
 export const lockedProjectSlots = 2 // "Project slot locked" cards shown after the real projects

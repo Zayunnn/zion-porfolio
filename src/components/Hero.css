@@ -1,7 +1,6 @@
 /* Hero: the first thing visitors see after the intro */
 .hero {
   background: radial-gradient(ellipse 70% 60% at 70% 30%, var(--panel-raised) 0%, var(--bg) 70%);
-  border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
 

@@ -192,6 +192,28 @@
   font-size: 14px;
 }
 
+/* Full-width tinted stripe behind a section (alternates with the plain background) */
+.band {
+  background: var(--bg-soft);
+  border-block: 1px solid var(--border);
+}
+
+/* Section headings, e.g. "Featured projects" */
+.section-title {
+  margin-bottom: 28px;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+/* Things that unlock later: dashed border, a bit faded */
+.locked {
+  border-style: dashed;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
 /* ---------- Temporary placeholders (removed as real sections arrive) ---------- */
 
 .placeholder {
