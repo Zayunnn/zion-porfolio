@@ -1,6 +1,7 @@
 // All the text on the site lives here.
 // Components read from this file, so updating your portfolio means editing this file.
 import pawShot from './assets/BigPawsLandingPage_Screenshot.png'
+import todoShot from './assets/PersonalToDoList_Screenshot.png'
 
 export const profile = {
   firstName: 'Zion',
@@ -23,8 +24,7 @@ export const navLinks = [
   { label: 'Experience', href: '#experience', icon: 'briefcase' },
   { label: 'Skills', href: '#skills', icon: 'bolt' },
   { label: 'How I help', href: '#help', icon: 'heart' },
-  { label: 'Education', href: '#education', icon: 'cap' },
-  { label: 'Certificates', href: '#certificates', icon: 'medal' },
+  { label: 'Education & Certificates', href: '#education', icon: 'medal' },
   { label: 'About', href: '#about', icon: 'user' },
   { label: 'Contact', href: '#contact', icon: 'mail' },
 ]
@@ -54,11 +54,19 @@ export const projects = [
   },
   {
     title: 'Tap-Pass',
-    description: 'n IoT RFID-Based Automated Access and Cashless Billing System with Mobile App Integration for Computer Shops/Internet Cafes.',
+    description: 'An IoT RFID-Based Automated Access and Cashless Billing System with Mobile App Integration for Computer Shops/Internet Cafes.',
     tags: ['Mobile Application', 'IoT', 'RFID', 'Billing & Payment'],
     demoUrl: null, // add the link when it's live
     codeUrl: null, // add the link when the code is public
     image: null
+  },
+  {
+    title: 'Personal To-Do List',
+    description: 'Hardcoded (For Practice) a Personal to do list website I can use for my school works. I used this project to better understand how to deploy a Website.',
+    tags: ['To-do List', 'Free Hosting', "MySQL"],
+    demoUrl: 'https://zayunnnn.infinityfreeapp.com/?i=3',
+    codeUrl: 'https://github.com/Zayunnn/MyPersonalToDoListWebsite',
+    image: todoShot
   }
 ]
 
