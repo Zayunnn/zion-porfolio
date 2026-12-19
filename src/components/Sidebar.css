@@ -1,152 +1,690 @@
-/* Left sidebar: logo, status panel, navigation, Hire me */
+
+/* ==========================================
+   SIDEBAR — INTEGRATED SYSTEM NAVIGATION
+========================================== */
 
 .sidebar {
+  --sidebar-accent: var(--accent, #4cc9ff);
+
   position: sticky;
   top: 0;
   align-self: start;
+
+  isolation: isolate;
+
   height: 100vh;
   overflow-y: auto;
+
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 28px 16px;
-  background: var(--bg-soft);
-  border-right: 1px solid var(--border);
+  gap: 30px;
+
+  padding: 34px 20px 22px;
+
+  background: transparent;
+  border: 0;
+
+  scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ambient background glow */
+
+.sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 10%,
+      rgba(76, 201, 255, 0.07),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(76, 201, 255, 0.025),
+      transparent 45%
+    );
+}
+
+/* Thin illuminated boundary */
+
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  right: 0;
+
+  width: 1px;
+  height: 84%;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(76, 201, 255, 0.16) 20%,
+    rgba(76, 201, 255, 0.28) 50%,
+    rgba(76, 201, 255, 0.12) 80%,
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   PERSONAL BRAND
+========================================== */
+
+.sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-brand-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding-left: 2px;
+
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+.sidebar-online-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+
+  background: var(--sidebar-accent);
+  box-shadow: 0 0 10px rgba(76, 201, 255, 0.55);
+
+  animation: sidebar-pulse 2s ease-in-out infinite;
 }
 
 .sidebar-logo {
-  padding: 0 12px;
+  display: inline-block;
+  width: fit-content;
+
+  padding: 0 2px;
+
   font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+
   color: var(--text-h);
   text-decoration: none;
+
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease;
 }
 
 .sidebar-logo:hover {
   color: var(--text-h);
+  text-shadow: 0 0 18px rgba(76, 201, 255, 0.22);
 }
 
 .sidebar-logo span {
-  color: var(--accent);
+  color: var(--sidebar-accent);
 }
 
-/* Status panel */
+/* ==========================================
+   CHARACTER STATUS
+   No dashboard card — integrated information
+========================================== */
+
 .status-panel {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 14px;
+  gap: 10px;
+
+  padding: 14px 0 16px 13px;
+
+  border-left: 1px solid rgba(76, 201, 255, 0.38);
+
+  background: linear-gradient(
+    90deg,
+    rgba(76, 201, 255, 0.055),
+    transparent 100%
+  );
 }
 
 .status-row {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  gap: 8px;
+}
+
+.status-heading {
   color: var(--text-muted);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1.3px;
 }
 
 .status-label {
-  color: var(--accent);
+  color: var(--sidebar-accent);
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 .status-role {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
   color: var(--text-h);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.status-progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-top: 5px;
+
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.status-progress-info span:last-child {
+  color: var(--sidebar-accent);
 }
 
 .status-bar {
-  height: 6px;
-  border-radius: 3px;
-  background: var(--panel-raised);
+  position: relative;
   overflow: hidden;
+
+  width: 100%;
+  height: 3px;
+
+  background: rgba(76, 201, 255, 0.12);
 }
 
 .status-bar-fill {
+  position: relative;
   height: 100%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent-glow);
+
+  background: var(--sidebar-accent);
+
+  box-shadow: 0 0 12px rgba(76, 201, 255, 0.55);
+
+  transition: width 1s ease;
+}
+
+.status-bar-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 20px;
+  height: 100%;
+
+  background: white;
+  opacity: 0.5;
+  filter: blur(3px);
 }
 
 .status-caption {
-  font-size: 13px;
   color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
 }
 
-/* Navigation links */
-.sidebar-links {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* ==========================================
+   NAVIGATION HEADING
+========================================== */
+
+.sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 13px;
 }
 
-.sidebar-links a {
+.sidebar-nav-heading {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: var(--radius);
-  color: var(--text);
-  font-size: 15px;
-  text-decoration: none;
-  transition: background-color 0.15s, color 0.15s;
+
+  padding: 0 3px;
+
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 
-.sidebar-links a:hover {
-  background: var(--panel-raised);
-  color: var(--text-h);
+.sidebar-nav-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(76, 201, 255, 0.3),
+    transparent
+  );
 }
+
+/* ==========================================
+   NAVIGATION LINKS
+========================================== */
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-links li {
+  min-width: 0;
+}
+
+.sidebar-links a {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 23px 18px 1fr;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 45px;
+  padding: 0 11px;
+
+  border-left: 1px solid rgba(76, 201, 255, 0.12);
+
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    transparent
+  );
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Navigation number */
+
+.sidebar-link-index {
+  color: var(--text-muted);
+  opacity: 0.55;
+
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+
+  transition: color 0.25s ease;
+}
+
+/* Navigation icon */
 
 .sidebar-links svg {
+  width: 16px;
+  height: 16px;
   flex: none;
-  color: var(--accent);
-  opacity: 0.8;
+
+  color: var(--sidebar-accent);
+  opacity: 0.65;
+
+  transition:
+    opacity 0.25s ease,
+    filter 0.25s ease;
 }
 
-/* Hire me button, pushed to the bottom */
-.sidebar-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  margin-top: auto;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-family: var(--font-display);
+/* Link text */
+
+.sidebar-link-text {
+  transition: color 0.25s ease;
+}
+
+/* Active / hover link */
+
+.sidebar-links a:hover,
+.sidebar-links a.is-active {
+  color: var(--text-h);
+
+  border-left-color: var(--sidebar-accent);
+
+  background: linear-gradient(
+    90deg,
+    rgba(76, 201, 255, 0.11),
+    rgba(76, 201, 255, 0.025) 75%,
+    transparent
+  );
+
+  transform: translateX(3px);
+}
+
+.sidebar-links a:hover .sidebar-link-index,
+.sidebar-links a.is-active .sidebar-link-index {
+  color: var(--sidebar-accent);
+  opacity: 1;
+}
+
+.sidebar-links a:hover svg,
+.sidebar-links a.is-active svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(76, 201, 255, 0.45));
+}
+
+.sidebar-links a.is-active .sidebar-link-text {
+  color: var(--sidebar-accent);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+}
+
+/* Small active indicator */
+
+.sidebar-link-indicator {
+  position: absolute;
+  right: 9px;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+  background: var(--sidebar-accent);
+
+  opacity: 0;
+  box-shadow: 0 0 9px var(--sidebar-accent);
+
+  transition: opacity 0.25s ease;
+}
+
+.sidebar-links a.is-active .sidebar-link-indicator {
+  opacity: 1;
+}
+
+/* ==========================================
+   HIRE ME / CONTACT
+========================================== */
+
+.sidebar-cta {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  margin-top: auto;
+  padding: 15px 13px;
+
+  border: 1px solid rgba(76, 201, 255, 0.24);
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(76, 201, 255, 0.1),
+      rgba(76, 201, 255, 0.015)
+    );
+
   text-decoration: none;
-  box-shadow: 0 0 16px var(--accent-glow);
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .sidebar-cta:hover {
-  background: var(--accent-bright);
-  color: var(--accent-ink);
+  border-color: var(--sidebar-accent);
+
+  background: rgba(76, 201, 255, 0.12);
+
+  box-shadow: 0 0 20px rgba(76, 201, 255, 0.1);
 }
 
-/* Phones and small tablets: sidebar sits on top, links wrap into rows */
+.sidebar-cta-kicker {
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+
+.sidebar-cta-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: var(--text-h);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sidebar-cta-main span {
+  color: var(--sidebar-accent);
+  font-size: 18px;
+
+  transition: transform 0.25s ease;
+}
+
+.sidebar-cta:hover .sidebar-cta-main span {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================
+   SYSTEM FOOTER
+========================================== */
+
+.sidebar-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(76, 201, 255, 0.13);
+
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+
+  opacity: 0.65;
+}
+
+.sidebar-footer span:last-child {
+  color: var(--sidebar-accent);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes sidebar-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    box-shadow: 0 0 5px rgba(76, 201, 255, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(76, 201, 255, 0.8);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE — TABLETS AND PHONES
+========================================== */
+
 @media (max-width: 860px) {
   .sidebar {
-    position: static;
+    position: relative;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand cta"
+      "status status"
+      "nav nav"
+      "footer footer";
+
+    align-self: auto;
+
+    width: 100%;
     height: auto;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+    overflow: visible;
+
+    gap: 18px;
+
+    padding: 20px 22px 16px;
+  }
+
+  .sidebar-brand {
+    grid-area: brand;
+    justify-content: center;
+  }
+
+  .sidebar-cta {
+    grid-area: cta;
+    align-self: center;
+    margin: 0;
+    min-width: 115px;
+  }
+
+  .status-panel {
+    grid-area: status;
+    padding: 12px 0 12px 13px;
+  }
+
+  .sidebar-nav {
+    grid-area: nav;
+    min-width: 0;
   }
 
   .sidebar-links {
     flex-direction: row;
-    flex-wrap: wrap;
+    gap: 8px;
+
+    overflow-x: auto;
+    padding-bottom: 5px;
+
+    scrollbar-width: none;
+  }
+
+  .sidebar-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-links li {
+    flex: 0 0 auto;
+  }
+
+  .sidebar-links a {
+    grid-template-columns: 18px auto;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 0 12px;
+
+    border-left: 0;
+    border-bottom: 1px solid rgba(76, 201, 255, 0.15);
+
+    white-space: nowrap;
+  }
+
+  .sidebar-links a:hover,
+  .sidebar-links a.is-active {
+    border-left: 0;
+    border-bottom-color: var(--sidebar-accent);
+
+    transform: translateY(-2px);
+  }
+
+  .sidebar-link-index {
+    display: none;
+  }
+
+  .sidebar-link-indicator {
+    display: none;
+  }
+
+  .sidebar-footer {
+    grid-area: footer;
+    padding-top: 10px;
+  }
+
+  .sidebar::after {
+    top: auto;
+    bottom: 0;
+    right: 5%;
+    width: 90%;
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(76, 201, 255, 0.25),
+      transparent
+    );
+  }
+}
+
+/* Smaller phones */
+
+@media (max-width: 480px) {
+  .sidebar {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "status"
+      "nav"
+      "cta"
+      "footer";
+
+    padding: 20px 18px 16px;
+    gap: 17px;
   }
 
   .sidebar-cta {
-    margin-top: 0;
+    width: 100%;
+  }
+
+  .sidebar-logo {
+    font-size: 24px;
+  }
+
+  .status-role {
+    font-size: 15px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar *,
+  .sidebar::before,
+  .sidebar::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -47,7 +47,7 @@ export const projects = [
   {
     title: 'PawControl',
     description: 'A web-based veterinary clinic management system for Big Paws Clinic.',
-    tags: ['Appointments', 'Digital Pet Medical Records', 'Billing & Flexible Payment', 'Sales Report with Data Analytics & AI suggestion', 'AI chatbots'],
+    tags: ['Appointments', 'Digital Pet Medical Records', 'Billing & Flexible Payment', 'Services & Medical Supplies Inventory', 'Sales Report with Data Analytics & AI suggestion', 'AI chatbots'],
     demoUrl: null, // add the link when it's live
     codeUrl: null, // add the link when the code is public
     image: pawShot
