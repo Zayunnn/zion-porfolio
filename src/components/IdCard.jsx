@@ -11,7 +11,9 @@ const SEGMENT = 20 // gap between strap points: 10 gaps x 20px = a 200px strap
 const CARD_MIDDLE = 210 // distance from the clip to the middle of the card
 const CARD_LIGHTNESS = 0.1 // the card is 10x heavier than the strap, so it gets pushed less
 const GRAVITY = 0.5 // downward pull on every point, every step
-const DAMPING = 0.98 // air resistance: 1 = swings forever, lower = stops sooner
+const DAMPING = 0.98 // smooths the movement
+const SWING_FORCE = 0.045 // strength of the continuous side-to-side sway
+const SWING_SPEED = 0.0012 // lower = slower swing; higher = faster swing
 const STIFFNESS = 12 // how many times per step the gaps get fixed (more = less stretchy)
 const STEP_MS = 1000 / 60 // 60 physics steps per second, on any screen
 const CARD_HALF_WIDTH = 115 // half the card's 230px width (IdCard.css)
@@ -62,7 +64,7 @@ export default function IdCard() {
     let frameId = 0 // the next animation frame (0 = the loop is asleep)
     let lastTime = 0
     let timeBank = 0 // time waiting to be turned into physics steps
-    let stillSteps = 0 // how many steps in a row everything barely moved
+    let swingTime = 0 // elapsed physics time used by the continuous sway
 
     // The card's "down" direction: from the clip toward its middle (length 1)
     function cardDown() {
@@ -87,20 +89,22 @@ export default function IdCard() {
       middle.y += moveY
     }
 
-    // One physics step. Returns how much things moved.
+    // One physics step. A gentle repeating force keeps the lanyard swaying.
     function step() {
-      let moved = 0
+      swingTime += STEP_MS
+      const swing = REDUCED_MOTION
+        ? 0
+        : Math.sin(swingTime * SWING_SPEED) * SWING_FORCE
 
-      // 1. Each point keeps going the way it was going, plus gravity
+      // 1. Each point keeps going the way it was going, plus gravity and sway
       for (const p of points) {
         if (p.lightness === 0) continue // the hook never moves
         const vx = (p.x - p.px) * DAMPING
         const vy = (p.y - p.py) * DAMPING
         p.px = p.x
         p.py = p.y
-        p.x += vx
+        p.x += vx + swing
         p.y += vy + GRAVITY
-        moved = Math.max(moved, Math.abs(vx) + Math.abs(vy))
       }
 
       // 2. Pull neighbors back to the right distance; lighter points get pushed more.
@@ -123,7 +127,6 @@ export default function IdCard() {
         // 3. While dragging, the pointer holds the card
         if (pointer) holdCard()
       }
-      return moved
     }
 
     // Copy the points onto the page: the strap's shape, and the card's position + tilt
@@ -146,17 +149,15 @@ export default function IdCard() {
       timeBank += Math.min(now - lastTime, 100) // capped, e.g. after switching tabs
       lastTime = now
       while (timeBank >= STEP_MS) {
-        const moved = step()
-        stillSteps = !pointer && moved < 0.05 ? stillSteps + 1 : 0
+        step()
         timeBank -= STEP_MS
       }
       draw()
-      // Keep going until it has been still for 1.5s (90 steps), then sleep to save battery
-      frameId = stillSteps < 90 ? requestAnimationFrame(tick) : 0
+      // Keep animating so the card gently swings continuously.
+      frameId = requestAnimationFrame(tick)
     }
 
     function wake() {
-      stillSteps = 0
       if (!frameId) {
         lastTime = performance.now()
         frameId = requestAnimationFrame(tick)

@@ -47,13 +47,20 @@ export const projects = [
   {
     title: 'PawControl',
     description: 'A web-based veterinary clinic management system for Big Paws Clinic.',
-    tags: ['Appointment', 'Digital Pet Medical Record', 'Billing & Flexible Payment', 'Sales Report with Data Analytics & AI suggestion', 'AI chatbots'],
+    tags: ['Appointments', 'Digital Pet Medical Records', 'Billing & Flexible Payment', 'Sales Report with Data Analytics & AI suggestion', 'AI chatbots'],
     demoUrl: null, // add the link when it's live
     codeUrl: null, // add the link when the code is public
     image: pawShot
   },
+  {
+    title: 'Tap-Pass',
+    description: 'n IoT RFID-Based Automated Access and Cashless Billing System with Mobile App Integration for Computer Shops/Internet Cafes.',
+    tags: ['Mobile Application', 'IoT', 'RFID', 'Billing & Payment'],
+    demoUrl: null, // add the link when it's live
+    codeUrl: null, // add the link when the code is public
+    image: null
+  }
 ]
-export const lockedProjectSlots = 2 // "Project slot locked" cards shown after the real projects
 
 export const about = {
   text: "Building software is my passion. I understand problems and make solutions. I'm continuously expanding my skills while striving to build practical solutions, grow careers, and contribute to meaningful projects.",
