@@ -2,6 +2,7 @@
 // Components read from this file, so updating your portfolio means editing this file.
 import pawShot from './assets/BigPawsLandingPage_Screenshot.png'
 import todoShot from './assets/PersonalToDoList_Screenshot.png'
+import tapShot from './assets/TapPass_Screenshot.png'
 
 export const profile = {
   firstName: 'Zion',
@@ -55,10 +56,10 @@ export const projects = [
   {
     title: 'Tap-Pass',
     description: 'An IoT RFID-Based Automated Access and Cashless Billing System with Mobile App Integration for Computer Shops/Internet Cafes.',
-    tags: ['Mobile Application', 'IoT', 'RFID', 'Billing & Payment'],
+    tags: ['Mobile Application', 'IoT', 'Embedded System', 'Arduino', 'RFID', 'Billing & Payment'],
     demoUrl: null, // add the link when it's live
     codeUrl: null, // add the link when the code is public
-    image: null
+    image: tapShot
   },
   {
     title: 'Personal To-Do List',
