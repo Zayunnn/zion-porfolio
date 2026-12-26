@@ -121,7 +121,7 @@ export default function Projects() {
                     </a>
                   ) : (
                     <span className="project-link-disabled">
-                      LIVE DEMO // PENDING
+                      LIVE DEMO UNAVAILABLE |
                     </span>
                   )}
 
@@ -136,7 +136,7 @@ export default function Projects() {
                     </a>
                   ) : (
                     <span className="project-link-disabled">
-                      SOURCE // PENDING
+                      SOURCE UNAVAILABLE
                     </span>
                   )}
                 </div>

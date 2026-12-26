@@ -49,7 +49,7 @@ export const projects = [
     description: 'A web-based veterinary clinic management system for Big Paws Clinic.',
     tags: ['Appointments', 'Digital Pet Medical Records', 'Billing & Flexible Payment', 'Services & Medical Supplies Inventory', 'Sales Report with Data Analytics & AI suggestion', 'AI chatbots'],
     demoUrl: null, // add the link when it's live
-    codeUrl: null, // add the link when the code is public
+    codeUrl: 'https://github.com/rezereze15/PawControl.git',
     image: pawShot
   },
   {
