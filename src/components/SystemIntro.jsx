@@ -5,10 +5,9 @@ const ROLE = 'Software Developer'
 
 // The message, split into parts so the role stays bold while it types out
 const MESSAGE = [
-  { text: 'You have met the requirements to become a ' },
+  { text: 'You have met the requirements to access a' },
   { br: true },
-  { text: ROLE, strong: true },
-  { text: '.' },
+  { text: ROLE + "'s Profile."},
   { br: true },
   { br: true },
   { text: 'Will you accept?' },
@@ -116,7 +115,7 @@ export default function SystemIntro({ onAccept }) {
 
             <div className={`system-progress${accepted ? ' is-visible' : ''}`} aria-hidden={!accepted}>
               <p className="system-progress-label">
-                <span>Registering {ROLE}…</span>
+                <span>Entering User…</span>
                 <span>{progress}%</span>
               </p>
               <div

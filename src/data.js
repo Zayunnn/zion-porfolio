@@ -34,7 +34,7 @@ export const hero = {
   notification: 'Notification: a new developer has joined the party.',
   tagline:
     'Building software is my passion. I understand problems and make solutions. I wanna continue levelling up my skills to build practical things that matter.',
-  chips: ['National University', 'BSIT, 3rd year', "Consistent 1st Honor Dean's Lister"],
+  chips: ['Web Development', 'Mobile Applications', "Innovative Ideas"],
 }
 
 // The draggable ID card in the hero

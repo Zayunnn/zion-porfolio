@@ -4,11 +4,31 @@
   --strap-edge: #c9a227; /* gold edges, hook and clip */
 
   position: relative;
-  flex: 1 1 340px;
+  --id-width: clamp(205px, min(24cqw, 37dvh - 32px), 340px);
+  isolation: isolate;
   align-self: stretch; /* as tall as the hero, so the strap hangs from the very top */
-  max-width: 480px;
-  min-height: 660px;
+  width: 100%;
+  min-height: 635px;
   margin-inline: auto;
+}
+
+@media (max-height: 710px) {
+  .lanyard {
+    min-height: 0;
+    margin-top: -68px;
+    --id-width: clamp(176px, 33dvh - 6px, 220px);
+  }
+}
+
+@container hero (max-width: 740px) {
+  .lanyard {
+    --id-width: clamp(156px, min(46cqw, 21dvh), 256px);
+    flex: none;
+    min-height: 0;
+    margin-top: -116px;
+    /* Leave room for the lower corner when the ID tilts over the notification. */
+    height: calc(270px + var(--id-width) * 1.65);
+  }
 }
 
 /* Puts the SVG's (0, 0) point at the top center of the box, where the hook is */
@@ -55,12 +75,22 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: 230px;
-  transform-origin: 115px 6px;
-  transform: translate(-115px, 194px); /* starting spot; IdCard.jsx moves it from here */
+  width: var(--id-width);
+  transform-origin: 50% 6px;
+  transform: translate(-50%, 194px);
+  isolation: isolate;
   user-select: none;
   touch-action: none; /* on phones, dragging the card won't scroll the page */
   cursor: grab;
+}
+
+.id-card-aura {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -155px -130px -104px;
+  width: calc(100% + 260px);
+  height: calc(100% + 259px);
 }
 
 .id-card.is-dragging {
@@ -80,13 +110,11 @@
 .id-card-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
+  gap: calc(var(--id-width) * 0.043);
+  padding: calc(var(--id-width) * 0.069);
   background: linear-gradient(160deg, var(--panel-raised) 0%, var(--bg-soft) 100%);
   border-color: rgba(76, 201, 255, 0.4);
-  box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.5),
-    0 0 28px rgba(76, 201, 255, 0.12);
+  box-shadow: 0 14px 36px #01061270, 0 0 22px #4cc9ff17;
 }
 
 /* The punched hole at the top of the card */
@@ -103,7 +131,7 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: clamp(11px, calc(var(--id-width) * 0.052), 16px);
   color: var(--text-muted);
 }
 
@@ -121,7 +149,7 @@
 
 .id-card-name {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: clamp(17px, calc(var(--id-width) * 0.095), 32px);
   font-weight: 700;
   line-height: 1.1;
   color: var(--text-h);
@@ -129,7 +157,7 @@
 
 .id-card-role {
   margin-top: -6px;
-  font-size: 13px;
+  font-size: clamp(12px, calc(var(--id-width) * 0.057), 18px);
   color: var(--accent-bright);
 }
 
@@ -140,7 +168,7 @@
 
 /* A decorative barcode made only with a CSS gradient */
 .id-card-barcode {
-  height: 22px;
+  height: calc(var(--id-width) * 0.092);
   background: repeating-linear-gradient(
     90deg,
     var(--accent-bright) 0 2px,

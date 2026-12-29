@@ -1,11 +1,15 @@
+import { useRef } from 'react'
 import { hero, profile } from '../data.js'
 import Icon from './Icons.jsx'
 import IdCard from './IdCard.jsx'
 import './Hero.css'
 
-export default function Hero() {
+export default function Hero({ withAura = true }) {
+  const mistRef = useRef(null)
+
   return (
     <section id="top" className="hero">
+      {withAura && <canvas ref={mistRef} className="hero-mist" aria-hidden="true" />}
       <div className="hero-inner">
         <div className="hero-text">
           {/* "panel" reuses the glowing corner brackets from App.css */}
@@ -32,7 +36,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        <IdCard />
+        <IdCard mistRef={withAura ? mistRef : null} />
       </div>
     </section>
   )
