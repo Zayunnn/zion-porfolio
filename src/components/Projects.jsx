@@ -361,7 +361,7 @@ export default function Projects() {
               <div className="project-featured-locked">
                 <h3 className="project-featured-title">PROJECT SLOT LOCKED</h3>
                 <p className="project-featured-description">
-                  Level up to unlock another project record. More work will appear here as the archive grows.
+                  Level up more to unlock more projects. More projects will appear here in the future.
                 </p>
               </div>
             )}

@@ -4,7 +4,7 @@ import Icon from './Icons.jsx'
 import './Sidebar.css'
 
 export default function Sidebar({ theme, onToggleTheme }) {
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(true)
   const [activeHref, setActiveHref] = useState('#top')
   const themeLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
 

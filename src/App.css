@@ -238,6 +238,10 @@
   border-block: 1px solid var(--border);
 }
 
+/* Consecutive sections in the same band share a continuous background. */
+.band:has(+ .band) { border-bottom: 0; }
+.band + .band { border-top: 0; }
+
 /* Section headings, e.g. "Featured projects" */
 .section-title {
   margin-bottom: 28px;

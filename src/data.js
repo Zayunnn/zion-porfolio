@@ -34,7 +34,7 @@ export const hero = {
   notification: 'Notification: a new developer has joined the party.',
   tagline:
     'Building software is my passion. I understand problems and make solutions. I wanna continue levelling up my skills to build practical things that matter.',
-  chips: ['Web Development', 'Mobile Applications', "Innovative Ideas"],
+  chips: ['Web Development', 'Mobile Applications', "System Design", "Innovative Ideas"],
 }
 
 // The draggable ID card in the hero
@@ -82,16 +82,34 @@ export const about = {
 
 export const experience = [
   {
-    title: 'Thesis developer, PawControl',
+    title: 'Work Immersion',
+    icon: 'folder',
+    role: 'Records Assistant',
+    place: 'Montalban LGU & SCPS',
+    period: 'Completed',
+    points: [
+      'Assisted with administrative tasks at the LGU.',
+      'Organized student Form 137 records.',
+      'Prepared and organized elementary examination papers.',
+    ],
+  },
+  {
+    title: 'PawControl',
+    icon: 'paw',
+    role: 'Thesis Developer',
     place: 'National University',
     period: 'Ongoing',
     points: [
       'Talked directly with clients to understand the problems they face.',
       'Turned those problems into features and built the solution.',
     ],
-  },
+  }
 ]
-export const nextQuest = 'Next quest: internship and work experience coming soon.'
+export const nextQuest = {
+  title: 'Next quest',
+  icon: 'lock',
+  description: 'Internship and work experience in the future.',
+}
 
 export const skills = [
   { group: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React'] },
