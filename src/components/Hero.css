@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   container: hero / inline-size;
-  background: linear-gradient(120deg, var(--bg), #040914);
+  background: linear-gradient(120deg, var(--bg), var(--hero-end));
   overflow: hidden;
 }
 
@@ -59,7 +59,7 @@
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.045em;
-  text-shadow: 0 0 32px rgba(76, 201, 255, 0.35);
+  text-shadow: 0 0 32px color-mix(in srgb, var(--accent-glow) 65%, transparent);
 }
 
 .hero-role {
@@ -101,7 +101,7 @@
   min-height: 38px;
 }
 
-/* The sidebar takes 260px on desktop. Base wrapping on the space left for the hero. */
+/* Base wrapping on the space available beside the floating sidebar. */
 @container hero (max-width: 1100px) {
   .hero-inner { padding-inline: 4cqw; gap: 3cqw; }
   .hero-chips .chip { padding-inline: 10px; font-size: 13px; }

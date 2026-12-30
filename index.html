@@ -1,10 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#02050c" />
+    <!-- Paint the saved theme before React and the intro load. -->
+    <style>
+      html { background: #02050c; color-scheme: dark }
+      html[data-theme="light"] { background: #f0f6fc; color-scheme: light }
+    </style>
+    <script>
+      try {
+        if (localStorage.getItem('zion-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#f0f6fc'
+        }
+      } catch {
+        // Storage may be disabled. Keep the default dark theme.
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

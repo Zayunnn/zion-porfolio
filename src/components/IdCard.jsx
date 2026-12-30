@@ -232,6 +232,13 @@ export default function IdCard({ mistRef }) {
     dimensions.observe(box)
     if (background) dimensions.observe(background)
 
+    // A theme change doesn't resize the canvas. Redraw even when motion is off.
+    const palette = new MutationObserver(() => {
+      aura.updatePalette()
+      draw()
+    })
+    if (aura) palette.observe(document.documentElement, { attributeFilter: ['data-theme'] })
+
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
       if (visible) {
@@ -247,6 +254,7 @@ export default function IdCard({ mistRef }) {
     return () => {
       cancelAnimationFrame(frameId)
       dimensions.disconnect()
+      palette.disconnect()
       visibility.disconnect()
       events.abort()
     }

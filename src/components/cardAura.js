@@ -1,5 +1,5 @@
 // Mist follows the ID at its edges. Released clouds keep moving in hero coordinates.
-const INTENSITY = 0.12
+const INTENSITY = 0.30
 const { sin, min, max, exp, floor } = Math
 const clamp = (x, a = 0, b = 1) => min(b, max(a, x))
 const ease = x => x * x * (3 - 2 * x)
@@ -13,7 +13,7 @@ export function createCardAura(background, fringe, box, card) {
   const clouds = atmo.getContext('2d')
   if (!sky || !rim || !clouds) return null
 
-  let w, h, cw, ch, hookX, hookY, field, outline, backdrop
+  let w, h, cw, ch, hookX, hookY, field, outline, backdrop, isLight
   let last = 0, clock = 0, pull = 0, age = 0
   let cols = 0, rows = 0, density, nextDensity, eddies, nextEddies
   let seed = 123
@@ -121,6 +121,17 @@ export function createCardAura(background, fringe, box, card) {
     nextEddies = oldEddies
   }
 
+  // Repaint the canvas colors without resetting the mist or the card's swing.
+  function updatePalette() {
+    if (!w || !h) return
+    const styles = getComputedStyle(hero)
+    isLight = styles.colorScheme === 'light'
+    backdrop = sky.createLinearGradient(0, 0, w, h)
+    backdrop.addColorStop(0, styles.getPropertyValue('--bg').trim())
+    backdrop.addColorStop(1, styles.getPropertyValue('--hero-end').trim())
+    last = 0
+  }
+
   function resize() {
     w = hero.clientWidth
     h = hero.clientHeight
@@ -130,10 +141,7 @@ export function createCardAura(background, fringe, box, card) {
     const scale = min(1, 1440 / w, 1080 / h)
     background.width = Math.round(w * scale)
     background.height = Math.round(h * scale)
-    // Blend in the canvas to avoid dark compositor tiles at high browser zoom.
-    backdrop = sky.createLinearGradient(0, 0, w, h)
-    backdrop.addColorStop(0, getComputedStyle(hero).getPropertyValue('--bg').trim())
-    backdrop.addColorStop(1, '#040914')
+    updatePalette()
     fringe.width = Math.round((cw + 260) / 2)
     fringe.height = Math.round((ch + 259) / 2)
     outline = rim.createImageData(fringe.width, fringe.height)
@@ -145,7 +153,6 @@ export function createCardAura(background, fringe, box, card) {
     const anchor = box.getBoundingClientRect()
     hookX = anchor.left + anchor.width / 2 - scene.left
     hookY = anchor.top - scene.top
-    last = 0
   }
 
   function drawRoom(t, strength) {
@@ -168,9 +175,10 @@ export function createCardAura(background, fringe, box, card) {
         const fog = light * (0.44 + 0.93 * cloud)
         const rose = warmth * (0.28 + 0.72 * cloud) * light
         const violet = (0.32 + current) * cloud * light
-        px[k++] = fog * 30 + rose * 40 + violet * 22
-        px[k++] = fog * 25 + rose * 12 + violet * 5
-        px[k++] = fog * 55 + rose * 8 + violet * 25
+        // Light glass needs blue shadows. Dark glass needs emitted light.
+        px[k++] = isLight ? 255 - fog * 64 - violet * 22 : fog * 30 + rose * 40 + violet * 22
+        px[k++] = isLight ? 255 - fog * 27 - rose * 18 : fog * 25 + rose * 12 + violet * 5
+        px[k++] = isLight ? 255 - fog * 4 : fog * 55 + rose * 8 + violet * 25
         px[k++] = 255
       }
     }
@@ -179,7 +187,7 @@ export function createCardAura(background, fringe, box, card) {
     sky.globalAlpha = 1
     sky.fillStyle = backdrop
     sky.fillRect(0, 0, w, h)
-    sky.globalCompositeOperation = 'screen'
+    sky.globalCompositeOperation = isLight ? 'multiply' : 'screen'
     sky.drawImage(atmo, 0, 0, w, h)
     sky.globalCompositeOperation = 'source-over'
     // Sparse dust instead of fast sparks or a release flash.
@@ -188,7 +196,7 @@ export function createCardAura(background, fringe, box, card) {
       const px = x * w + sin(t * 0.21 + s * 61) * 10
       const alpha = (0.16 + 0.29 * r) * (0.64 + 0.36 * sin(s * 125 + t * 0.65)) * strength * read(density, px / w, py / h)
       sky.globalAlpha = clamp(alpha * min(1, py / 40, (h - py) / 40))
-      sky.fillStyle = py > h * 0.7 ? '#efa082' : '#c2c3ed'
+      sky.fillStyle = isLight ? '#17558b' : py > h * 0.7 ? '#efa082' : '#c2c3ed'
       sky.beginPath()
       sky.ellipse(px, py, 0.38 + r * 0.65, 0.56 + r * 1.12, s * 4, 0, Math.PI * 2)
       sky.fill()
@@ -220,8 +228,8 @@ export function createCardAura(background, fringe, box, card) {
         const curl = exp(-d / (10 + f * 16 + rise * 19)) * (0.05 + f * f)
         const halo = exp(-d / 25) * 0.25
         const amount = clamp((fine * 0.43 + curl * 0.97 + halo) * strength * clamp((118 - d) / 43))
-        pixels[k] = 105 + 55 * tint + 16 * a
-        pixels[k + 1] = 76 + 76 * fine + 37 * curl - 6 * tint
+        pixels[k] = isLight ? 25 + 25 * tint : 105 + 55 * tint + 16 * a
+        pixels[k + 1] = isLight ? 125 + 40 * fine : 76 + 76 * fine + 37 * curl - 6 * tint
         pixels[k + 2] = 208 + 42 * fine - 45 * tint
         pixels[k + 3] = amount * 255
       }
@@ -246,5 +254,5 @@ export function createCardAura(background, fringe, box, card) {
     drawRoom(clock, 0.10 + INTENSITY * 1.13 + pull * 0.6)
   }
 
-  return { resize, draw }
+  return { resize, updatePalette, draw }
 }

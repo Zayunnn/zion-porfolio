@@ -19,8 +19,8 @@ const TOTAL_LETTERS = MESSAGE.reduce((sum, part) => sum + (part.text?.length ?? 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const TYPE_START_MS = 1900 // wait for the panel to open before typing
-const TYPE_SPEED_MS = 15 // time between letters
-const PROGRESS_STEP_MS = 25 // +2% per tick, so 0 → 100% takes about 1.2s
+const TYPE_SPEED_MS = 8 // time between letters
+const PROGRESS_STEP_MS = 20 // +2% per tick, so 0 → 100% takes about 1.2s
 const PAUSE_AT_100_MS = 400 // hold at 100% for a moment before closing
 const CLOSE_MS = REDUCED_MOTION ? 300 : 1000 // must match the closing animations in SystemIntro.css
 

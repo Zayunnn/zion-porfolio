@@ -21,11 +21,11 @@ export const status = {
 
 export const navLinks = [
   { label: 'Home', href: '#top', icon: 'home' },
-  { label: 'Projects', href: '#projects', icon: 'list' },
+  { label: 'Projects', href: '#projects', icon: 'folder' },
   { label: 'Experience', href: '#experience', icon: 'briefcase' },
   { label: 'Skills', href: '#skills', icon: 'bolt' },
   { label: 'How I help', href: '#help', icon: 'heart' },
-  { label: 'Education & Certificates', href: '#education', icon: 'medal' },
+  { label: 'Education & Certificates', href: '#education', icon: 'cap' },
   { label: 'About', href: '#about', icon: 'user' },
   { label: 'Contact', href: '#contact', icon: 'mail' },
 ]

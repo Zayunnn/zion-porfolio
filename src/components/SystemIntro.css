@@ -1,11 +1,10 @@
 /* System intro: the "Player" notification shown before the site */
 
 .system-intro {
-  /* Colors live only inside the intro, so they won't clash with the purple site */
-  --sys-blue: #4cc9ff;
-  --sys-blue-bright: #b8ecff;
-  --sys-glow: rgba(76, 201, 255, 0.55);
-  --sys-glass: rgba(6, 18, 38, 0.82);
+  --sys-blue: var(--accent);
+  --sys-blue-bright: var(--accent-bright);
+  --sys-glow: var(--accent-glow);
+  --sys-glass: color-mix(in srgb, var(--panel) 82%, transparent);
 
   position: fixed;
   inset: 0;
@@ -13,8 +12,8 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: #000;
-  color: #d8f3ff;
+  background: var(--curtain);
+  color: var(--text-h);
   font-family: var(--font-body);
   text-align: center;
 }
@@ -24,7 +23,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, #0a1a33 0%, #02050c 70%);
+  background: radial-gradient(ellipse at center, var(--panel-raised), var(--bg) 70%);
   animation: sys-fade-in 1.2s ease-out 1.4s backwards;
 }
 
@@ -85,7 +84,7 @@
 .system-window {
   position: relative;
   padding: clamp(24px, 5vw, 40px);
-  border: 1px solid rgba(184, 236, 255, 0.6);
+  border: 1px solid var(--border-glow);
   background:
     repeating-linear-gradient(135deg, rgba(76, 201, 255, 0.05) 0 1px, transparent 1px 14px),
     var(--sys-glass);
@@ -126,7 +125,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #e6f8ff;
+  color: var(--text-h);
   text-shadow: 0 0 8px var(--sys-glow), 0 0 18px var(--sys-glow);
   box-shadow: 0 0 10px var(--sys-glow);
 }
@@ -141,7 +140,7 @@
 
 .system-message strong {
   font-style: italic;
-  color: #ffffff;
+  color: var(--accent-bright);
   text-shadow: 0 0 10px var(--sys-glow);
 }
 
@@ -179,7 +178,7 @@
   font-size: 15px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #e6f8ff;
+  color: var(--text-h);
   font-variant-numeric: tabular-nums;
 }
 
@@ -216,8 +215,8 @@
   min-height: 48px;
   padding: 0 32px;
   border: 2px solid var(--sys-blue-bright);
-  background: rgba(76, 201, 255, 0.12);
-  color: #e6f8ff;
+  background: var(--accent-soft);
+  color: var(--text-h);
   font: 600 16px/1 'Chakra Petch', 'Segoe UI', sans-serif;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -236,18 +235,18 @@
 
 .system-button.is-accepted {
   background: var(--sys-blue-bright);
-  color: #02101f;
+  color: var(--accent-ink);
   cursor: default;
   animation: none;
 }
 
-.system-button:hover {
+.system-button:not(:disabled):hover {
   background: rgba(76, 201, 255, 0.28);
   box-shadow: 0 0 20px var(--sys-glow), 0 0 40px var(--sys-glow);
 }
 
 .system-button:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--text-h);
   outline-offset: 4px;
 }
 
@@ -258,9 +257,9 @@
   bottom: 20px;
   min-height: 44px;
   padding: 0 14px;
-  border: 1px solid rgba(184, 236, 255, 0.35);
+  border: 1px solid var(--border-glow);
   background: transparent;
-  color: rgba(216, 243, 255, 0.75);
+  color: var(--text);
   font: 500 13px/1 'Chakra Petch', 'Segoe UI', sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -270,13 +269,27 @@
 }
 
 .system-skip:hover {
-  color: #e6f8ff;
+  color: var(--text-h);
   border-color: var(--sys-blue-bright);
 }
 
 .system-skip:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--text-h);
   outline-offset: 3px;
+}
+
+/* Keep the complete frame on screen in portrait mode. */
+@media (max-width: 460px) {
+  .system-intro { padding-inline: 12px; }
+  .system-frame { min-width: 0; padding-inline: 16px; }
+  .system-window { padding-inline: 12px; }
+  .system-header { gap: 8px; }
+  .system-icon { width: 36px; height: 36px; }
+  .system-title {
+    padding-inline: 12px;
+    font-size: clamp(16px, 5vw, 20px);
+    letter-spacing: 0.12em;
+  }
 }
 
 /* ---------- Opening animation ----------
@@ -336,7 +349,7 @@
 /* ---------- Closing (after Accept) ----------
    0s     window and side lines collapse into a line; bars slide together
    0.45s  the joined bars shrink to a point and fade
-   0.4s   background glow fades to black
+   0.4s   background glow fades to the opening curtain
    1.0s   App shows the website (CLOSE_MS in SystemIntro.jsx)
 */
 

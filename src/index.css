@@ -4,6 +4,8 @@
 :root {
   /* Colors */
   --bg: #02050c;              /* page background, near-black navy */
+  --hero-end: #040914;
+  --curtain: #000;
   --bg-soft: #050d1a;         /* alternate sections, sidebar */
   --panel: #071426;           /* cards and panels */
   --panel-raised: #0a1a33;    /* chips, hovered panels */
@@ -19,6 +21,7 @@
   --accent-glow: rgba(76, 201, 255, 0.55);
   --accent-soft: rgba(76, 201, 255, 0.12);
   --accent-ink: #02101f;      /* text on a solid blue background */
+  --shadow: #01061270;
 
   /* Fonts */
   --font-display: 'Chakra Petch', 'Segoe UI', sans-serif;
@@ -37,6 +40,28 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keep the same color roles in both themes, including the canvas backdrop. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f0f6fc;
+  --hero-end: #dcebf9;
+  --curtain: var(--bg);
+  --bg-soft: #e4eef8;
+  --panel: #fff;
+  --panel-raised: #f9fcff;
+  --border: #b8d4e8;
+  --border-glow: #528ab4;
+  --text: #405975;
+  --text-muted: #506680;
+  --text-h: #10233d;
+  --accent: #006ba6;
+  --accent-bright: #004f83;
+  --accent-glow: #0074b72e;
+  --accent-soft: #006ba614;
+  --accent-ink: #fff;
+  --shadow: #173f6929;
 }
 
 /* Width and height include padding and border (the Step 1 bug, fixed site-wide) */

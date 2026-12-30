@@ -4,7 +4,7 @@
   --strap-edge: #c9a227; /* gold edges, hook and clip */
 
   position: relative;
-  --id-width: clamp(205px, min(24cqw, 37dvh - 32px), 340px);
+  --id-width: clamp(175px, min(20cqw, 31dvh - 27px), 290px);
   isolation: isolate;
   align-self: stretch; /* as tall as the hero, so the strap hangs from the very top */
   width: 100%;
@@ -113,8 +113,8 @@
   gap: calc(var(--id-width) * 0.043);
   padding: calc(var(--id-width) * 0.069);
   background: linear-gradient(160deg, var(--panel-raised) 0%, var(--bg-soft) 100%);
-  border-color: rgba(76, 201, 255, 0.4);
-  box-shadow: 0 14px 36px #01061270, 0 0 22px #4cc9ff17;
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: 0 14px 36px var(--shadow), 0 0 22px var(--accent-soft);
 }
 
 /* The punched hole at the top of the card */

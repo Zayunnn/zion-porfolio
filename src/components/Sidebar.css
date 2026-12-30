@@ -1,690 +1,442 @@
-
-/* ==========================================
-   SIDEBAR — INTEGRATED SYSTEM NAVIGATION
-========================================== */
-
+/* System window and compact icon rail. */
 .sidebar {
-  --sidebar-accent: var(--accent, #4cc9ff);
-
-  position: sticky;
-  top: 0;
-  align-self: start;
-
-  isolation: isolate;
-
-  height: 100vh;
-  overflow-y: auto;
-
+  --rail-glass: linear-gradient(165deg, #0b2038cb, #050f20af 70%, #0c2033bb);
+  --phone-glass: linear-gradient(155deg, #102e4de6, #061426cc 48%, #0b1e37eb);
+  --phone-rim: #31465b;
+  --phone-bezel: #02060c;
+  --phone-edge: #04101c;
+  --sidebar-ink: #bed3e6;
+  --control-fill: #8acfff12;
+  --control-border: #a6ddff36;
+  --sidebar-shadow: #0005;
+  position: fixed;
+  inset: var(--sidebar-inset) auto auto var(--sidebar-inset);
+  z-index: 5;
+  width: var(--sidebar-width);
+  max-height: calc(100dvh - 2 * var(--sidebar-inset));
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
-  gap: 30px;
-
-  padding: 34px 20px 22px;
-
-  background: transparent;
-  border: 0;
-
-  scrollbar-width: none;
+  color: var(--text-h);
+  border: 1px solid #86d9ff52;
+  border-radius: 12px;
+  background:
+    linear-gradient(125deg, #69cbff15, transparent 45%),
+    repeating-linear-gradient(135deg, #86daff06 0 1px, transparent 1px 12px),
+    var(--rail-glass);
+  backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    inset 0 0 24px #4cc9ff0b,
+    inset 0 1px 0 #e1f8ff20,
+    0 14px 32px var(--sidebar-shadow);
+  transition:
+    width var(--sidebar-motion),
+    padding var(--sidebar-motion),
+    border-radius var(--sidebar-motion),
+    box-shadow var(--sidebar-motion);
 }
 
-.sidebar::-webkit-scrollbar {
-  display: none;
+:root[data-theme="light"] .sidebar {
+  --rail-glass: linear-gradient(160deg, #ffffffea, #dceefacf);
+  --phone-glass: linear-gradient(155deg, #fffffff5, #eff7fff0 48%, #dbeaf9ed);
+  --phone-rim: #edf4f9;
+  --phone-bezel: #bfceda;
+  --phone-edge: #7892a7;
+  --sidebar-ink: #2b4663;
+  --control-fill: #ffffffa8;
+  --control-border: #006ba640;
+  --sidebar-shadow: var(--shadow);
+  border-color: #8eb3d1;
 }
 
-/* Ambient background glow */
+/* Short illuminated corners echo the System panels in the hero. */
+.sidebar::before,
+.sidebar::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
 
 .sidebar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background:
-    radial-gradient(
-      ellipse at 0% 10%,
-      rgba(76, 201, 255, 0.07),
-      transparent 65%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(76, 201, 255, 0.025),
-      transparent 45%
-    );
+  inset: -1px;
+  border: 2px solid var(--accent);
+  border-radius: inherit;
+  --corners: #000 19px, transparent 19px calc(100% - 19px), #000 0;
+  mask: linear-gradient(to right, var(--corners)), linear-gradient(var(--corners));
+  mask-composite: intersect;
+  transition: opacity 150ms;
 }
-
-/* Thin illuminated boundary */
 
 .sidebar::after {
-  content: "";
-  position: absolute;
-  top: 8%;
-  right: 0;
-
-  width: 1px;
-  height: 84%;
-
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(76, 201, 255, 0.16) 20%,
-    rgba(76, 201, 255, 0.28) 50%,
-    rgba(76, 201, 255, 0.12) 80%,
-    transparent
-  );
-
-  pointer-events: none;
+  inset: 10px -1px 10px auto;
+  width: 2px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 10px var(--accent);
+  opacity: 0;
 }
 
-/* ==========================================
-   PERSONAL BRAND
-========================================== */
-
+/* The logo stays aligned with the icons as its last name folds away. */
 .sidebar-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  position: relative;
+  padding: 8px 11px 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--control-border);
 }
 
-.sidebar-brand-meta {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-
-  padding-left: 2px;
-
-  color: var(--text-muted);
-  font-family: monospace;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1.8px;
-}
-
-.sidebar-online-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-
-  background: var(--sidebar-accent);
-  box-shadow: 0 0 10px rgba(76, 201, 255, 0.55);
-
-  animation: sidebar-pulse 2s ease-in-out infinite;
+.sidebar-brand::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 26px;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px #4cc9ff66;
 }
 
 .sidebar-logo {
-  display: inline-block;
+  display: flex;
+  align-items: center;
   width: fit-content;
-
-  padding: 0 2px;
-
-  font-family: var(--font-display);
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -0.8px;
-
+  max-width: 100%;
+  font: 700 30px/1.2 var(--font-display);
+  letter-spacing: -0.04em;
   color: var(--text-h);
   text-decoration: none;
-
-  transition:
-    color 0.25s ease,
-    text-shadow 0.25s ease;
 }
 
-.sidebar-logo:hover {
-  color: var(--text-h);
-  text-shadow: 0 0 18px rgba(76, 201, 255, 0.22);
+.sidebar-logo > span:first-child {
+  color: var(--accent);
 }
 
-.sidebar-logo span {
-  color: var(--sidebar-accent);
-}
-
-/* ==========================================
-   CHARACTER STATUS
-   No dashboard card — integrated information
-========================================== */
-
-.status-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  padding: 14px 0 16px 13px;
-
-  border-left: 1px solid rgba(76, 201, 255, 0.38);
-
-  background: linear-gradient(
-    90deg,
-    rgba(76, 201, 255, 0.055),
-    transparent 100%
-  );
-}
-
-.status-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.status-heading {
-  color: var(--text-muted);
-  font-family: monospace;
-  font-size: 9px;
-  letter-spacing: 1.3px;
-}
-
-.status-label {
-  color: var(--sidebar-accent);
-  font-family: monospace;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.status-role {
-  color: var(--text-h);
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 650;
-  line-height: 1.4;
-}
-
-.status-progress-info {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-
-  margin-top: 5px;
-
-  color: var(--text-muted);
-  font-family: monospace;
-  font-size: 9px;
-  letter-spacing: 0.5px;
-}
-
-.status-progress-info span:last-child {
-  color: var(--sidebar-accent);
-}
-
-.status-bar {
-  position: relative;
-  overflow: hidden;
-
-  width: 100%;
-  height: 3px;
-
-  background: rgba(76, 201, 255, 0.12);
-}
-
-.status-bar-fill {
-  position: relative;
-  height: 100%;
-
-  background: var(--sidebar-accent);
-
-  box-shadow: 0 0 12px rgba(76, 201, 255, 0.55);
-
-  transition: width 1s ease;
-}
-
-.status-bar-fill::after {
-  content: "";
+.sidebar-toggle,
+.theme-toggle {
   position: absolute;
-  top: 0;
-  right: 0;
-
-  width: 20px;
-  height: 100%;
-
-  background: white;
-  opacity: 0.5;
-  filter: blur(3px);
-}
-
-.status-caption {
-  color: var(--text-muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-/* ==========================================
-   NAVIGATION HEADING
-========================================== */
-
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.sidebar-nav-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  padding: 0 3px;
-
-  color: var(--text-muted);
-  font-family: monospace;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.sidebar-nav-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(76, 201, 255, 0.3),
-    transparent
-  );
-}
-
-/* ==========================================
-   NAVIGATION LINKS
-========================================== */
-
-.sidebar-links {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sidebar-links li {
-  min-width: 0;
-}
-
-.sidebar-links a {
-  position: relative;
-
+  z-index: 1;
+  top: 9px;
+  right: -26px;
+  width: 32px;
+  height: 34px;
   display: grid;
-  grid-template-columns: 23px 18px 1fr;
-  align-items: center;
-  gap: 10px;
-
-  min-height: 45px;
-  padding: 0 11px;
-
-  border-left: 1px solid rgba(76, 201, 255, 0.12);
-
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 14px;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    transparent
-  );
-
-  transition:
-    color 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease;
+  place-items: center;
+  border: 1px solid #7ddaff99;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--panel-raised), var(--panel));
+  color: var(--accent-bright);
+  box-shadow: inset 0 1px 1px #ffffff24, 0 4px 12px var(--sidebar-shadow);
+  cursor: pointer;
+  transition: right var(--sidebar-motion), border-color 180ms, box-shadow 180ms;
 }
 
-/* Navigation number */
-
-.sidebar-link-index {
-  color: var(--text-muted);
-  opacity: 0.55;
-
-  font-family: monospace;
-  font-size: 9px;
-  letter-spacing: 0.5px;
-
-  transition: color 0.25s ease;
-}
-
-/* Navigation icon */
-
-.sidebar-links svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-
-  color: var(--sidebar-accent);
-  opacity: 0.65;
-
-  transition:
-    opacity 0.25s ease,
-    filter 0.25s ease;
-}
-
-/* Link text */
-
-.sidebar-link-text {
-  transition: color 0.25s ease;
-}
-
-/* Active / hover link */
-
-.sidebar-links a:hover,
-.sidebar-links a.is-active {
-  color: var(--text-h);
-
-  border-left-color: var(--sidebar-accent);
-
-  background: linear-gradient(
-    90deg,
-    rgba(76, 201, 255, 0.11),
-    rgba(76, 201, 255, 0.025) 75%,
-    transparent
-  );
-
-  transform: translateX(3px);
-}
-
-.sidebar-links a:hover .sidebar-link-index,
-.sidebar-links a.is-active .sidebar-link-index {
-  color: var(--sidebar-accent);
-  opacity: 1;
-}
-
-.sidebar-links a:hover svg,
-.sidebar-links a.is-active svg {
-  opacity: 1;
-  filter: drop-shadow(0 0 5px rgba(76, 201, 255, 0.45));
-}
-
-.sidebar-links a.is-active .sidebar-link-text {
-  color: var(--sidebar-accent);
-  font-weight: 600;
-}
-
-/* Small active indicator */
-
-.sidebar-link-indicator {
-  position: absolute;
-  right: 9px;
-
-  width: 4px;
-  height: 4px;
-
+.theme-toggle {
+  right: 46px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--sidebar-accent);
-
-  opacity: 0;
-  box-shadow: 0 0 9px var(--sidebar-accent);
-
-  transition: opacity 0.25s ease;
+  border-color: var(--control-border);
+  background: var(--control-fill);
 }
 
-.sidebar-links a.is-active .sidebar-link-indicator {
-  opacity: 1;
+.sidebar button:is(:hover, :focus-visible) {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 14px #4cc9ff44, inset 0 0 12px #4cc9ff33;
 }
 
-/* ==========================================
-   HIRE ME / CONTACT
-========================================== */
+.sidebar-toggle svg {
+  transition: transform var(--sidebar-motion);
+}
 
-.sidebar-cta {
-  position: relative;
-
+/* Navigation */
+.sidebar nav {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
 
-  margin-top: auto;
-  padding: 15px 13px;
-
-  border: 1px solid rgba(76, 201, 255, 0.24);
-
-  background:
-    linear-gradient(
-      110deg,
-      rgba(76, 201, 255, 0.1),
-      rgba(76, 201, 255, 0.015)
-    );
-
+.sidebar nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding-inline: 15px 9px;
+  border-radius: 7px;
+  color: var(--sidebar-ink);
   text-decoration: none;
-
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 180ms, color 180ms;
 }
 
-.sidebar-cta:hover {
-  border-color: var(--sidebar-accent);
-
-  background: rgba(76, 201, 255, 0.12);
-
-  box-shadow: 0 0 20px rgba(76, 201, 255, 0.1);
+.sidebar nav svg {
+  flex: none;
+  transition: color 180ms, transform 180ms;
 }
 
-.sidebar-cta-kicker {
-  color: var(--text-muted);
-  font-family: monospace;
-  font-size: 8px;
-  letter-spacing: 1.2px;
+.sidebar nav a:focus-visible {
+  outline-offset: -3px;
 }
 
-.sidebar-cta-main {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
+.sidebar nav a:hover {
   color: var(--text-h);
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 700;
+  background-color: var(--accent-soft);
 }
 
-.sidebar-cta-main span {
-  color: var(--sidebar-accent);
-  font-size: 18px;
-
-  transition: transform 0.25s ease;
+.sidebar nav a:hover svg {
+  color: var(--accent-bright);
+  transform: translateY(-1px);
 }
 
-.sidebar-cta:hover .sidebar-cta-main span {
-  transform: translate(3px, -3px);
+.sidebar nav a[aria-current] {
+  color: var(--accent-bright);
+  background: linear-gradient(105deg, color-mix(in srgb, var(--accent) 20%, transparent), #4cc9ff0a);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 33%, transparent);
 }
 
-/* ==========================================
-   SYSTEM FOOTER
-========================================== */
-
-.sidebar-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-
-  padding-top: 12px;
-
-  border-top: 1px solid rgba(76, 201, 255, 0.13);
-
-  color: var(--text-muted);
-  font-family: monospace;
-  font-size: 8px;
-  letter-spacing: 1px;
-
-  opacity: 0.65;
+.sidebar nav a[aria-current] svg {
+  color: var(--accent);
+  filter: drop-shadow(0 0 5px #4cc9ff66);
 }
 
-.sidebar-footer span:last-child {
-  color: var(--sidebar-accent);
+.sidebar nav a[aria-current]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 50%;
+  background: var(--accent);
+  box-shadow: 2px 0 10px #4cc9ff88;
 }
 
-/* ==========================================
-   ANIMATIONS
-========================================== */
+.sidebar-label {
+  white-space: nowrap;
+  overflow: hidden;
+}
 
-@keyframes sidebar-pulse {
-  0%, 100% {
-    opacity: 0.6;
-    box-shadow: 0 0 5px rgba(76, 201, 255, 0.3);
+.sidebar-hardware {
+  display: none;
+}
+
+@media (width > 860px) {
+  .sidebar.is-collapsed .theme-toggle {
+    display: none;
   }
 
-  50% {
+  .sidebar.is-collapsed .sidebar-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .sidebar.is-collapsed nav a {
+    gap: 0;
+  }
+
+  .sidebar.is-collapsed .sidebar-label {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-8px);
+    clip-path: inset(0 100% 0 0);
+  }
+
+  /* The expanded screen has a dark bezel inside a thin metal rim. */
+  .sidebar:not(.is-collapsed) {
+    padding: 39px 16px 34px;
+    border-radius: 36px;
+    border-color: #a4c5db;
+    background:
+      linear-gradient(140deg, #68caff24, transparent 35%),
+      var(--phone-glass);
+    box-shadow:
+      inset 0 0 0 2px var(--phone-rim),
+      inset 0 0 0 7px var(--phone-bezel),
+      inset 0 0 0 8px #8ccaff30,
+      0 0 0 1px var(--phone-edge),
+      0 18px 38px var(--sidebar-shadow);
+  }
+
+  .sidebar:not(.is-collapsed)::before {
+    opacity: 0;
+  }
+
+  .sidebar:not(.is-collapsed)::after {
+    inset-block: 35px;
+  }
+
+  .sidebar:not(.is-collapsed) .sidebar-toggle {
+    right: 6px;
+    border-radius: 50%;
+    height: 32px;
+    border-color: var(--control-border);
+    background: var(--control-fill);
+  }
+
+  .sidebar:not(.is-collapsed) .sidebar-logo {
+    max-width: calc(100% - 76px);
+  }
+
+  .sidebar:not(.is-collapsed) nav a {
+    padding-inline: 10px 6px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .sidebar:not(.is-collapsed) nav a[aria-current]::before {
+    left: 2px;
+    height: 18px;
+    border-radius: 3px;
+  }
+
+  /* Side keys, front camera and gesture bar are decorative. */
+  .sidebar-hardware {
+    --key: linear-gradient(#9cb5ca, #35495c 12%, #506880 86%, #a2bacc);
+    display: block;
+    position: absolute;
+    inset: 0 -4px;
+    pointer-events: none;
+    background:
+      var(--key) left 100px / 3px 22px no-repeat,
+      var(--key) left 143px / 3px 39px no-repeat,
+      var(--key) left 192px / 3px 39px no-repeat,
+      var(--key) right 164px / 3px 58px no-repeat;
+    opacity: 0;
+    transition: opacity 100ms;
+  }
+
+  .sidebar:not(.is-collapsed) .sidebar-hardware {
     opacity: 1;
-    box-shadow: 0 0 12px rgba(76, 201, 255, 0.8);
+    transition: opacity 180ms 170ms;
+  }
+
+  .sidebar-hardware::before,
+  .sidebar-hardware::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 20px;
+  }
+
+  .sidebar-hardware::before {
+    top: 14px;
+    width: 76px;
+    height: 20px;
+    background:
+      radial-gradient(circle at 65px 9px, #80b9fc 0.5px, #102641 2px, #060a13 3px, #202c40 4px, transparent 5px),
+      #010307;
+    box-shadow: 0 1px 1px #ffffff14;
+  }
+
+  .sidebar-hardware::after {
+    bottom: 15px;
+    width: 84px;
+    height: 4px;
+    background: var(--sidebar-ink);
   }
 }
 
-/* ==========================================
-   RESPONSIVE — TABLETS AND PHONES
-========================================== */
+/* Only the first entrance waits for the site's opening bars.
+   Expansion uses the moving panel edge and a short cascade of labels. */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle svg {
+    animation: theme-icon 380ms ease-out;
+  }
 
+  .sidebar {
+    animation: sidebar-unfold 530ms ease-in-out 760ms backwards;
+  }
+
+  .sidebar nav a[aria-current]::before {
+    animation: sidebar-activate 220ms ease-out;
+  }
+}
+
+@media (width > 860px) and (prefers-reduced-motion: no-preference) {
+  .sidebar:not(.is-collapsed) .theme-toggle {
+    animation: sidebar-activate 180ms 210ms backwards;
+  }
+
+  .sidebar.is-collapsed .sidebar-label {
+    transition: opacity 100ms, transform 140ms, clip-path 140ms, visibility 140ms;
+  }
+
+  .sidebar:not(.is-collapsed)::after {
+    animation: sidebar-edge 460ms ease-out;
+  }
+
+  .sidebar:not(.is-collapsed) .sidebar-label {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0);
+    transition: opacity 170ms, transform 250ms ease-out, clip-path 240ms ease-out;
+    transition-delay: calc(65ms + var(--order, -1) * 23ms);
+  }
+}
+
+@keyframes theme-icon {
+  from { transform: rotate(-120deg) scale(.55); }
+}
+
+@keyframes sidebar-unfold {
+  0% {
+    clip-path: inset(calc(50% - 1px) 50%);
+    box-shadow: inset 0 0 0 4px var(--accent-bright);
+  }
+  30% {
+    clip-path: inset(calc(50% - 1px) 0);
+    box-shadow: inset 0 0 0 500px var(--accent-bright);
+  }
+  55% {
+    box-shadow: inset 0 0 0 500px #4cc9ff00;
+  }
+  100% {
+    clip-path: inset(-36px);
+  }
+}
+
+@keyframes sidebar-edge {
+  0% { opacity: 0; transform: scaleY(0.1); }
+  30% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+
+@keyframes sidebar-activate {
+  from { transform: scaleY(0); }
+}
+
+/* Phones and tablets keep a horizontal scrolling row. */
 @media (max-width: 860px) {
   .sidebar {
     position: relative;
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "brand cta"
-      "status status"
-      "nav nav"
-      "footer footer";
-
-    align-self: auto;
-
-    width: 100%;
-    height: auto;
-    overflow: visible;
-
-    gap: 18px;
-
-    padding: 20px 22px 16px;
+    inset: auto;
+    width: auto;
+    max-height: none;
+    margin: 12px;
   }
 
-  .sidebar-brand {
-    grid-area: brand;
-    justify-content: center;
+  .sidebar-toggle {
+    display: none;
   }
 
-  .sidebar-cta {
-    grid-area: cta;
-    align-self: center;
-    margin: 0;
-    min-width: 115px;
+  .theme-toggle {
+    right: 2px;
+    top: 4px;
+    width: 44px;
+    height: 44px;
   }
 
-  .status-panel {
-    grid-area: status;
-    padding: 12px 0 12px 13px;
-  }
-
-  .sidebar-nav {
-    grid-area: nav;
-    min-width: 0;
-  }
-
-  .sidebar-links {
+  .sidebar nav {
     flex-direction: row;
-    gap: 8px;
-
-    overflow-x: auto;
-    padding-bottom: 5px;
-
-    scrollbar-width: none;
   }
 
-  .sidebar-links::-webkit-scrollbar {
-    display: none;
-  }
-
-  .sidebar-links li {
-    flex: 0 0 auto;
-  }
-
-  .sidebar-links a {
-    grid-template-columns: 18px auto;
-    gap: 8px;
-
-    min-height: 40px;
-    padding: 0 12px;
-
-    border-left: 0;
-    border-bottom: 1px solid rgba(76, 201, 255, 0.15);
-
-    white-space: nowrap;
-  }
-
-  .sidebar-links a:hover,
-  .sidebar-links a.is-active {
-    border-left: 0;
-    border-bottom-color: var(--sidebar-accent);
-
-    transform: translateY(-2px);
-  }
-
-  .sidebar-link-index {
-    display: none;
-  }
-
-  .sidebar-link-indicator {
-    display: none;
-  }
-
-  .sidebar-footer {
-    grid-area: footer;
-    padding-top: 10px;
-  }
-
-  .sidebar::after {
-    top: auto;
-    bottom: 0;
-    right: 5%;
-    width: 90%;
-    height: 1px;
-
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(76, 201, 255, 0.25),
-      transparent
-    );
+  .sidebar nav a {
+    flex: none;
+    padding-inline: 15px;
   }
 }
-
-/* Smaller phones */
-
-@media (max-width: 480px) {
-  .sidebar {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "brand"
-      "status"
-      "nav"
-      "cta"
-      "footer";
-
-    padding: 20px 18px 16px;
-    gap: 17px;
-  }
-
-  .sidebar-cta {
-    width: 100%;
-  }
-
-  .sidebar-logo {
-    font-size: 24px;
-  }
-
-  .status-role {
-    font-size: 15px;
-  }
-}
-
-/* ==========================================
-   REDUCED MOTION
-========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .sidebar *,
-  .sidebar::before,
-  .sidebar::after {
-    animation: none !important;
-    transition: none !important;
+  .sidebar, .sidebar * {
+    transition: none;
   }
 }

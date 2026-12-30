@@ -1,11 +1,12 @@
-
 import { useEffect, useState } from 'react'
-import { navLinks, profile, status } from '../data.js'
+import { navLinks, profile } from '../data.js'
 import Icon from './Icons.jsx'
 import './Sidebar.css'
 
-export default function Sidebar() {
-  const [activeHref, setActiveHref] = useState('')
+export default function Sidebar({ theme, onToggleTheme }) {
+  const [collapsed, setCollapsed] = useState(false)
+  const [activeHref, setActiveHref] = useState('#top')
+  const themeLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
 
   // Detect the section currently visible on screen
   useEffect(() => {
@@ -20,29 +21,13 @@ export default function Sidebar() {
 
     if (!sections.length) return
 
-    const visibleSections = new Map()
-
+    // Track a narrow strip below the top 30% left by the final 70vh section.
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visibleSections.set(entry.target.id, entry.intersectionRatio)
-          } else {
-            visibleSections.delete(entry.target.id)
-          }
-        })
-
-        const mostVisible = [...visibleSections.entries()]
-          .sort((a, b) => b[1] - a[1])[0]
-
-        if (mostVisible) {
-          setActiveHref(`#${mostVisible[0]}`)
-        }
+        const current = entries.find(entry => entry.isIntersecting)
+        if (current) setActiveHref(`#${current.target.id}`)
       },
-      {
-        rootMargin: '-18% 0px -58% 0px',
-        threshold: [0, 0.1, 0.25, 0.5, 0.75],
-      }
+      { rootMargin: '-39% 0px -60% 0px' }
     )
 
     sections.forEach(({ element }) => observer.observe(element))
@@ -51,110 +36,57 @@ export default function Sidebar() {
   }, [])
 
   return (
-    <aside className="sidebar">
-
-      {/* Personal identity */}
+    <aside className={collapsed ? 'sidebar is-collapsed' : 'sidebar'}>
+      <div className="sidebar-hardware" aria-hidden="true" />
       <div className="sidebar-brand">
         <a
-          href="#top"
           className="sidebar-logo"
+          href="#top"
           aria-label={`${profile.firstName} ${profile.lastName}, back to top`}
         >
-          {profile.firstName[0]}
-          <span>.</span>
-          {profile.lastName}
+          {profile.firstName[0]}<span>.</span>
+          <span className="sidebar-label">{profile.lastName}</span>
         </a>
-      </div>
 
-      {/* Character / academic status */}
-      <div className="status-panel">
-
-        <div className="status-row">
-          <span className="status-heading">CURRENT STATUS</span>
-          <span className="status-label">{status.label}</span>
-        </div>
-
-        <div className="status-role">{profile.role}</div>
-
-        <div className="status-progress-info">
-          <span>ACADEMIC PROGRESS</span>
-          <span>{status.progress}%</span>
-        </div>
-
-        <div
-          className="status-bar"
-          role="progressbar"
-          aria-label="BSIT progress"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={status.progress}
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-label={themeLabel}
+          title={themeLabel}
+          onClick={onToggleTheme}
         >
-          <div
-            className="status-bar-fill"
-            style={{ width: `${status.progress}%` }}
-          />
-        </div>
+          <Icon key={theme} name={theme === 'dark' ? 'sun' : 'moon'} size={18} />
+        </button>
 
-        <div className="status-caption">{status.caption}</div>
-
+        <button
+          type="button"
+          className="sidebar-toggle"
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-expanded={!collapsed}
+          aria-controls="sidebar-nav"
+          onClick={() => setCollapsed(value => !value)}
+        >
+          <Icon name="chevron" size={18} />
+        </button>
       </div>
 
-      {/* Main navigation */}
-      <nav className="sidebar-nav" aria-label="Main navigation">
-
-        <div className="sidebar-nav-heading">
-          <span>EXPLORE</span>
-          <span className="sidebar-nav-line" />
-        </div>
-
-        <ul className="sidebar-links">
-          {navLinks.map((link, index) => {
-            const isActive = activeHref === link.href
-
-            return (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className={isActive ? 'is-active' : ''}
-                  aria-current={isActive ? 'location' : undefined}
-                  onClick={() => setActiveHref(link.href)}
-                >
-                  <span className="sidebar-link-index">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-
-                  <Icon name={link.icon} />
-
-                  <span className="sidebar-link-text">
-                    {link.label}
-                  </span>
-
-                  <span className="sidebar-link-indicator" />
-                </a>
-              </li>
-            )
-          })}
-        </ul>
-
+      <nav id="sidebar-nav" aria-label="Main navigation">
+        {navLinks.map((link, index) => (
+          <a
+            key={link.href}
+            href={link.href}
+            aria-label={link.label}
+            title={collapsed ? link.label : undefined}
+            aria-current={activeHref === link.href ? 'location' : undefined}
+            onClick={() => setActiveHref(link.href)}
+          >
+            <Icon name={link.icon} size={20} />
+            <span className="sidebar-label" style={{ '--order': index }}>
+              {link.label}
+            </span>
+          </a>
+        ))}
       </nav>
-
-      {/* Contact link */}
-      <a href="#contact" className="sidebar-cta">
-        <span className="sidebar-cta-kicker">
-          HAVE A PROJECT IN MIND?
-        </span>
-
-        <span className="sidebar-cta-main">
-          Hire me <span aria-hidden="true">↗</span>
-        </span>
-      </a>
-
-      {/* Decorative system footer */}
-      <div className="sidebar-footer">
-        <span>SYS.NAV // 001</span>
-        <span>ONLINE</span>
-      </div>
-
     </aside>
   )
 }

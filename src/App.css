@@ -2,27 +2,67 @@
 
 /* ---------- Page layout: sidebar + main ---------- */
 
-/* Sidebar on the left, content on the right */
+/* Sections span the viewport. Only their content clears the floating panel. */
 .site {
-  display: grid;
-  grid-template-columns: 260px 1fr;
+  --sidebar-width: 260px;
+  --sidebar-inset: 18px;
+  --sidebar-motion: 440ms cubic-bezier(.22, .8, .22, 1);
   min-height: 100vh;
 }
 
-.site-main {
-  min-width: 0; /* lets wide content shrink instead of pushing the page sideways */
+.site:has(> .sidebar.is-collapsed) {
+  --sidebar-width: 72px;
+  --sidebar-motion: 300ms cubic-bezier(.5, 0, .25, 1);
 }
 
-/* Phones and small tablets: one column, sidebar on top */
-@media (max-width: 860px) {
-  .site {
-    grid-template-columns: 1fr;
+@media (width > 860px) {
+  .site-main > section {
+    padding-inline-start: calc(var(--sidebar-width) + var(--sidebar-inset));
+  }
+}
+
+@media (width > 860px) and (prefers-reduced-motion: no-preference) {
+  .site-main > section {
+    transition: padding-inline-start var(--sidebar-motion);
+  }
+}
+
+/* Reveal the new theme through a circle. The 2px gap between snapshots
+   exposes the cyan line underneath them. */
+@property --reveal {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes theme-reveal {
+  to { --reveal: var(--theme-radius); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-image-pair(root) {
+    background: #86deff;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: theme-reveal 580ms cubic-bezier(.34, 0, .2, 1) both;
+  }
+
+  ::view-transition-old(root) {
+    mask: radial-gradient(circle at var(--theme-origin),
+      transparent calc(var(--reveal) + 2px), black calc(var(--reveal) + 3px));
+  }
+
+  ::view-transition-new(root) {
+    clip-path: circle(var(--reveal) at var(--theme-origin));
   }
 }
 
 /* ---------- Site opening: the page opens like a System window ----------
    0s     a point of light in the center stretches into a glowing bar
-   0.4s   the bar splits; black top and bottom halves slide away
+   0.4s   the bar splits and both halves slide away
    0.95s  fully open (Hero.css starts its own entrance at 0.8s)
 */
 .site-opening {
@@ -38,7 +78,7 @@
   left: 0;
   right: 0;
   height: 50%;
-  background: #000; /* the same black the intro ends on */
+  background: var(--curtain);
 }
 
 .site-opening-half--top {
