@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { idCard, profile } from '../data.js'
 import { createCardAura } from './cardAura.js'
 import photo from '../assets/zion.png'
@@ -18,11 +18,25 @@ const SWING_SPEED = 0.0012 // lower = slower swing; higher = faster swing
 const STIFFNESS = 12 // how many times per step the gaps get fixed (more = less stretchy)
 const STEP_MS = 1000 / 60 // 60 physics steps per second, on any screen
 
-// The straight strap React draws first; the physics takes over right after
-const STRAP_PATH = `M 0 0 L 0 ${CLIP * SEGMENT}`
+// Both ribbons follow the chain and meet at the gold swivel ring.
+const STRAP_SPREAD = 56
+const RING_OFFSET = 40 // pixels above the rotation pivot
 
-// The school name repeated along the strap
-const STRAP_TEXT = ` ${idCard.strap} •`.repeat(12)
+function ribbonPath(points, down, side) {
+  const clip = points[CLIP]
+  const mid = points[CLIP / 2]
+  const startX = side * STRAP_SPREAD
+  const endX = clip.x - down.x * RING_OFFSET + side * 4 * down.y
+  const endY = clip.y - down.y * RING_OFFSET - side * 4 * down.x
+  // Follow the chain's bend without copying the sharp folds of individual links.
+  const controlX = (startX + endX) / 2 + (mid.x - clip.x / 2)
+  const controlY = endY / 2 + (mid.y - clip.y / 2)
+  const start = startX + ' 0'
+  const end = endX.toFixed(1) + ' ' + endY.toFixed(1)
+  const bend = ' Q ' + controlX.toFixed(1) + ' ' + controlY.toFixed(1) + ' '
+  // The print reads down one side and up the other.
+  return side < 0 ? 'M ' + start + bend + end : 'M ' + end + bend + start
+}
 
 // Each point knows where it is (x, y), where it was one step ago (px, py),
 // and how easily it gets pushed around (lightness: 0 = never, 1 = strap, 0.1 = card).
@@ -42,22 +56,35 @@ function createPoints(sideways) {
   return points
 }
 
-export default function IdCard({ mistRef }) {
+function Ribbon({ pathRef }) {
+  const id = useId()
+  return (
+    <g>
+      <defs><path id={id} ref={pathRef} /></defs>
+      <use href={'#' + id} className="lanyard-edge" />
+      <use href={'#' + id} className="lanyard-strap" />
+      <text className="lanyard-text" dy="3.5" textAnchor="middle">
+        <textPath href={'#' + id} startOffset="50%">{idCard.strap}</textPath>
+      </text>
+    </g>
+  )
+}
+
+export default function IdCard({ trailRef }) {
   // Refs give us the real elements on the page, so the loop can move them directly
   const boxRef = useRef(null)
-  const edgeRef = useRef(null)
-  const strapRef = useRef(null)
+  const leftRef = useRef(null)
+  const rightRef = useRef(null)
   const cardRef = useRef(null)
-  const auraRef = useRef(null)
 
   useEffect(() => {
     const box = boxRef.current
-    const edge = edgeRef.current
-    const strap = strapRef.current
+    const left = leftRef.current
+    const right = rightRef.current
     const card = cardRef.current
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const background = mistRef?.current
-    const aura = background && createCardAura(background, auraRef.current, box, card)
+    const background = trailRef?.current
+    const aura = background && createCardAura(background, box, card)
     let reduced = motion.matches
     let points = createPoints(!reduced)
     let cardHalfWidth = card.offsetWidth / 2
@@ -136,13 +163,10 @@ export default function IdCard({ mistRef }) {
 
     // Copy the points onto the page: the strap's shape, and the card's position + tilt
     function draw(now = performance.now()) {
-      const strapPoints = points.slice(0, STRAP_POINTS)
-      const d = 'M ' + strapPoints.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L ')
-      edge.setAttribute('d', d)
-      strap.setAttribute('d', d)
-
       const clip = points[CLIP]
       const down = cardDown()
+      left.setAttribute('d', ribbonPath(points, down, -1))
+      right.setAttribute('d', ribbonPath(points, down, 1))
       const angle = (Math.atan2(down.y, down.x) * 180) / Math.PI - 90
       card.style.transform =
         `translate(${(clip.x - cardHalfWidth).toFixed(1)}px, ${(clip.y - 6).toFixed(1)}px) ` +
@@ -258,22 +282,17 @@ export default function IdCard({ mistRef }) {
       visibility.disconnect()
       events.abort()
     }
-  }, [mistRef])
+  }, [trailRef])
 
   return (
     <div className="lanyard" ref={boxRef}>
       {/* The strap: drawn with SVG so the text follows its curve */}
       <svg className="lanyard-svg" aria-hidden="true">
-        <path className="lanyard-edge" ref={edgeRef} d={STRAP_PATH} />
-        <path className="lanyard-strap" id="lanyard-strap" ref={strapRef} d={STRAP_PATH} />
-        <text className="lanyard-text" dy="3">
-          <textPath href="#lanyard-strap">{STRAP_TEXT}</textPath>
-        </text>
-        <rect className="lanyard-hook" x="-16" y="-8" width="32" height="16" rx="3" />
+        <Ribbon pathRef={leftRef} />
+        <Ribbon pathRef={rightRef} />
       </svg>
 
       <div className="id-card" ref={cardRef}>
-        {mistRef && <canvas className="id-card-aura" ref={auraRef} aria-hidden="true" />}
         <div className="id-card-clip" aria-hidden="true" />
         <div className="panel id-card-body">
           <div className="id-card-slot" aria-hidden="true" />

@@ -5,11 +5,11 @@ import IdCard from './IdCard.jsx'
 import './Hero.css'
 
 export default function Hero({ withAura = true }) {
-  const mistRef = useRef(null)
+  const trailRef = useRef(null)
 
   return (
     <section id="top" className="hero">
-      {withAura && <canvas ref={mistRef} className="hero-mist" aria-hidden="true" />}
+      {withAura && <canvas ref={trailRef} className="hero-trail" aria-hidden="true" />}
       <div className="hero-inner">
         <div className="hero-text">
           {/* "panel" reuses the glowing corner brackets from App.css */}
@@ -36,7 +36,7 @@ export default function Hero({ withAura = true }) {
           </ul>
         </div>
 
-        <IdCard mistRef={withAura ? mistRef : null} />
+        <IdCard trailRef={withAura ? trailRef : null} />
       </div>
     </section>
   )

@@ -1,7 +1,7 @@
 /* The ID card hanging on a lanyard (right side of the hero) */
 .lanyard {
-  --strap: #1e2a78;      /* navy strap */
-  --strap-edge: #c9a227; /* gold edges, hook and clip */
+  --strap: #102450;
+  --strap-edge: #eac16c;
 
   position: relative;
   --id-width: clamp(175px, min(20cqw, 31dvh - 27px), 290px);
@@ -15,9 +15,10 @@
 @media (max-height: 710px) {
   .lanyard {
     min-height: 0;
-    margin-top: -68px;
-    --id-width: clamp(176px, 33dvh - 6px, 220px);
+    margin-top: -18px;
+    --id-width: clamp(176px, 30dvh - 6px, 205px);
   }
+  .lanyard .lanyard-text { font-size: 8.75px; letter-spacing: .6px; }
 }
 
 @container hero (max-width: 740px) {
@@ -25,10 +26,11 @@
     --id-width: clamp(156px, min(46cqw, 21dvh), 256px);
     flex: none;
     min-height: 0;
-    margin-top: -116px;
+    margin-top: -18px;
     /* Leave room for the lower corner when the ID tilts over the notification. */
     height: calc(270px + var(--id-width) * 1.65);
   }
+  .lanyard .lanyard-text { font-size: 8.75px; letter-spacing: .6px; }
 }
 
 /* Puts the SVG's (0, 0) point at the top center of the box, where the hook is */
@@ -45,28 +47,24 @@
 .lanyard-edge,
 .lanyard-strap {
   fill: none;
-  stroke-linecap: round;
+  stroke-linecap: butt;
   stroke-linejoin: round;
 }
 
 .lanyard-edge {
   stroke: var(--strap-edge);
-  stroke-width: 20;
+  stroke-width: 25;
 }
 
 .lanyard-strap {
   stroke: var(--strap);
-  stroke-width: 16;
+  stroke-width: 21;
 }
 
 .lanyard-text {
   fill: #ffffff;
-  font: 700 9px var(--font-body);
-  letter-spacing: 1px;
-}
-
-.lanyard-hook {
-  fill: var(--strap-edge);
+  font: 700 10px var(--font-body);
+  letter-spacing: .9px;
 }
 
 /* The card hangs from the end of the strap.
@@ -76,6 +74,7 @@
   top: 0;
   left: 50%;
   width: var(--id-width);
+  padding-top: 14px;
   transform-origin: 50% 6px;
   transform: translate(-50%, 194px);
   isolation: isolate;
@@ -84,27 +83,21 @@
   cursor: grab;
 }
 
-.id-card-aura {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: -155px -130px -104px;
-  width: calc(100% + 260px);
-  height: calc(100% + 259px);
-}
-
 .id-card.is-dragging {
   cursor: grabbing;
 }
 
-/* The gold clip the strap goes through */
+/* The ring meets the ribbons 40px above the card's 6px pivot. */
 .id-card-clip {
-  width: 34px;
-  height: 18px;
-  margin: 0 auto -4px;
-  border: 3px solid var(--strap-edge);
-  border-bottom: 0;
-  border-radius: 10px 10px 0 0;
+  position: absolute;
+  z-index: 1;
+  top: -37px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 72px;
+  background: url('../assets/lanyard-clip.png') center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #0005);
 }
 
 .id-card-body {
@@ -113,7 +106,7 @@
   gap: calc(var(--id-width) * 0.043);
   padding: calc(var(--id-width) * 0.069);
   background: linear-gradient(160deg, var(--panel-raised) 0%, var(--bg-soft) 100%);
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 72%, transparent);
   box-shadow: 0 14px 36px var(--shadow), 0 0 22px var(--accent-soft);
 }
 
