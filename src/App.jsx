@@ -6,10 +6,11 @@ import Sidebar from './components/Sidebar.jsx'
 import Hero from './components/Hero.jsx'
 import Projects from './components/Projects.jsx'
 import Experience from './components/Experience.jsx'
+import Skills from './components/Skills.jsx'
 import { navLinks } from './data.js'
 
 // Sections that are finished (the rest still show placeholders)
-const builtSections = ['#top', '#projects', '#experience']
+const builtSections = ['#top', '#projects', '#experience', '#skills']
 
 function App() {
   const [accepted, setAccepted] = useState(false)
@@ -63,6 +64,7 @@ function App() {
           <Hero />
           <Projects />
           <Experience />
+          <Skills />
           {/* Temporary: one empty section per nav link we haven't built yet */}
           {navLinks
             .filter((link) => !builtSections.includes(link.href))

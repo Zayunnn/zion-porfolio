@@ -140,7 +140,6 @@ export default function Experience() {
               </button>
             )}
           </div>
-          <div className="monitor-chin" aria-hidden="true">{profile.firstName[0]}.{profile.lastName}</div>
         </div>
         <div className="monitor-stand" aria-hidden="true" />
       </div>

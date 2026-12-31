@@ -1,6 +1,12 @@
 // Simple line icons drawn with SVG. Use: <Icon name="home" />
 // Each icon is drawn on a 24×24 grid; `currentColor` makes it take the text color.
 const PATHS = {
+  code: <path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" />,
+  phone: <><rect x="5" y="2" width="14" height="20" rx="3" /><path d="M11 18h2" /></>,
+  branch: <><circle cx="6" cy="5" r="3" /><circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" /><path d="M6 8v8m0-1c0-6 12 0 12-7" /></>,
+  server: <><rect x="2" y="3" width="20" height="7" rx="2" /><rect x="2" y="14" width="20" height="7" rx="2" /><path d="M6 6.5h1m-1 11h1" /></>,
+  database: <><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0" /></>,
+  chat: <path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4zM7 11h.1m4.9 0h.1m4.9 0h.1" />,
   sun: (
     <>
       <circle cx="12" cy="12" r="4" />

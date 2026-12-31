@@ -111,12 +111,45 @@ export const nextQuest = {
   description: 'Internship and work experience in the future.',
 }
 
+// Sample ranks, lowest to highest. Edit each item's rank to update its badge.
+export const mastery = ['F', 'E', 'D', 'C', 'B', 'A', 'S']
 export const skills = [
-  { group: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React'] },
-  { group: 'Backend and data', items: ['PHP', 'Laravel', 'MySQL'] },
-  { group: 'Mobile', items: ['Kotlin'] },
-  { group: 'Tools', items: ['Git'] },
-  { group: 'Soft skills', items: ['Client communication', 'Problem solving'] },
+  {
+    group: 'Frontend', icon: 'code', side: 'left',
+    items: [
+      { name: 'HTML', rank: 'S' },
+      { name: 'CSS', rank: 'C' },
+      { name: 'JavaScript', rank: 'S' },
+      { name: 'React', rank: 'A' },
+    ],
+  },
+  {
+    group: 'Mobile', icon: 'phone', side: 'left',
+    items: [{ name: 'Kotlin', rank: 'C' }],
+  },
+  {
+    group: 'Tools', icon: 'branch', side: 'left',
+    items: [{ name: 'Git', rank: 'A' }],
+  },
+  {
+    group: 'Backend', icon: 'server', side: 'right',
+    items: [
+      { name: 'PHP', rank: 'S' },
+      { name: 'Laravel', rank: 'S' },
+    ],
+  },
+  {
+    group: 'Database', icon: 'database', side: 'right',
+    items: [{ name: 'MySQL', rank: 'A' }],
+  },
+  {
+    group: 'Soft Skills', icon: 'chat', side: 'right',
+    items: [
+      { name: 'Social Skills', rank: 'S' },
+      { name: 'Problem solving', rank: 'S' },
+      { name: 'Communication', rank: 'S' },
+    ],
+  },
 ]
 
 // "How I can help" tabs
