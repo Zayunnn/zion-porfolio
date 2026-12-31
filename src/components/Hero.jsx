@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { hero, profile } from '../data.js'
 import Icon from './Icons.jsx'
 import IdCard from './IdCard.jsx'
+import HeroGrid from './HeroGrid.jsx'
 import './Hero.css'
 
 export default function Hero({ withAura = true }) {
@@ -9,6 +10,7 @@ export default function Hero({ withAura = true }) {
 
   return (
     <section id="top" className="hero">
+      <HeroGrid />
       {withAura && <canvas ref={trailRef} className="hero-trail" aria-hidden="true" />}
       <div className="hero-inner">
         <div className="hero-text">

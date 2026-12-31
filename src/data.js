@@ -89,7 +89,7 @@ export const experience = [
     period: 'Completed',
     points: [
       'Assisted with administrative tasks at the LGU.',
-      'Organized student Form 137 records.',
+      'Organized student\'s Form 137 records.',
       'Prepared and organized elementary examination papers.',
     ],
   },
