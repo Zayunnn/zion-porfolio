@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { experience, nextQuest, profile } from '../data.js'
+import { experience, nextQuest } from '../data.js'
 import './Experience.css'
 
 const RUN_MS = 850
